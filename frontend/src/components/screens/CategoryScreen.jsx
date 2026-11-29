@@ -34,22 +34,16 @@ export default function CategoryScreen() {
   };
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setSelectedIndex((prev) => (prev - 1 + categories.length) % categories.length);
-      } else if (e.key === 'ArrowDown' || e.key === 'Enter') {
-        e.preventDefault();
-        setSelectedIndex((prev) => (prev + 1) % categories.length);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        handleBack();
+    const handleVoiceCategory = (e) => {
+      const catId = e.detail;
+      const matched = categories.find(c => c.id === catId);
+      if (matched) {
+        handleSelect(matched);
       }
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex]);
+    window.addEventListener('voice-category-selected', handleVoiceCategory);
+    return () => window.removeEventListener('voice-category-selected', handleVoiceCategory);
+  }, []);
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">

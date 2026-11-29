@@ -415,15 +415,81 @@ export const parseVoiceCommand = (transcript = '') => {
     return { type: 'ACTION', action: 'READ_SCREEN', message: 'Reading screen content...' };
   }
 
-  // 10. Switch Language
+  // 10. Switch Language / Select Language
   if (text.includes('hindi') || text.includes('हिंदी')) {
     return { type: 'SET_LANGUAGE', lang: 'hi', message: 'भाषा को हिंदी में बदल रहे हैं...' };
   }
   if (text.includes('english') || text.includes('अंग्रेजी')) {
     return { type: 'SET_LANGUAGE', lang: 'en', message: 'Switching language to English...' };
   }
-  if (text.includes('tamil') || text.includes('तमिल')) {
+  if (text.includes('tamil') || text.includes('तमिल') || text.includes('தமிழ்')) {
     return { type: 'SET_LANGUAGE', lang: 'ta', message: 'Switching language to Tamil...' };
+  }
+  if (text.includes('telugu') || text.includes('तेलुगु') || text.includes('తెలుగు')) {
+    return { type: 'SET_LANGUAGE', lang: 'te', message: 'Switching language to Telugu...' };
+  }
+  if (text.includes('kannada') || text.includes('कन्नड़') || text.includes('ಕನ್ನಡ')) {
+    return { type: 'SET_LANGUAGE', lang: 'kn', message: 'Switching language to Kannada...' };
+  }
+  if (text.includes('marathi') || text.includes('मराठी')) {
+    return { type: 'SET_LANGUAGE', lang: 'mr', message: 'Switching language to Marathi...' };
+  }
+  if (text.includes('bengali') || text.includes('বাংলা') || text.includes('बंगाली')) {
+    return { type: 'SET_LANGUAGE', lang: 'bn', message: 'Switching language to Bengali...' };
+  }
+  if (text.includes('gujarati') || text.includes('ગુજરાતી') || text.includes('गुजराती')) {
+    return { type: 'SET_LANGUAGE', lang: 'gu', message: 'Switching language to Gujarati...' };
+  }
+
+  // 11. Role Selection (Citizen, Official, Admin)
+  if (text.includes('citizen') || text.includes('नागरिक') || text.includes('report issue')) {
+    return { type: 'SELECT_ROLE', role: 'citizen', message: 'Selected Citizen role. Opening citizen portal...' };
+  }
+  if (text.includes('official') || text.includes('officer') || text.includes('अधिकारी') || text.includes('government')) {
+    return { type: 'SELECT_ROLE', role: 'official', message: 'Selected Government Official role. Opening official portal...' };
+  }
+  if (text.includes('admin') || text.includes('administrator') || text.includes('व्यवस्थापक')) {
+    return { type: 'SELECT_ROLE', role: 'admin', message: 'Selected Administrator role. Opening admin portal...' };
+  }
+
+  // 12. Category Selection (Garbage, Road, Sewerage, etc.)
+  if (text.includes('garbage dump') || text.includes('trash') || text.includes('कचरा') || text.includes('कूड़ा')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'garbage_dump', message: 'Selecting Garbage Dump category...' };
+  }
+  if (text.includes('dirty spot') || text.includes('गंदगी') || text.includes('cleanliness')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'dirty_spot', message: 'Selecting Dirty Spot category...' };
+  }
+  if (text.includes('sweeping') || text.includes('झाड़ू') || text.includes('dust')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'sweeping_not_done', message: 'Selecting Sweeping Not Done category...' };
+  }
+  if (text.includes('burning') || text.includes('smoke') || text.includes('जलाना')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'burning_garbage', message: 'Selecting Burning Garbage category...' };
+  }
+  if (text.includes('sewer') || text.includes('drain') || text.includes('नाला') || text.includes('सीवर')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'sewerage_overflow', message: 'Selecting Sewerage Overflow category...' };
+  }
+  if (text.includes('stagnant water') || text.includes('water log') || text.includes('जलभराव')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'stagnant_water', message: 'Selecting Stagnant Water category...' };
+  }
+  if (text.includes('toilet') || text.includes('open defecation') || text.includes('शौचालय')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'open_defecation', message: 'Selecting Open Defecation category...' };
+  }
+  if (text.includes('animal') || text.includes('stray dog') || text.includes('आवारा पशु')) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'stray_animals', message: 'Selecting Stray Animals category...' };
+  }
+
+  // 13. General Option 1/2/3/4 selection (for Quizzes, Prompts, Multiple Choice)
+  if (text.includes('option 1') || text.includes('option one') || text.includes('first option') || text.includes('option a')) {
+    return { type: 'SELECT_OPTION_INDEX', index: 0, message: 'Selecting Option 1' };
+  }
+  if (text.includes('option 2') || text.includes('option two') || text.includes('second option') || text.includes('option b')) {
+    return { type: 'SELECT_OPTION_INDEX', index: 1, message: 'Selecting Option 2' };
+  }
+  if (text.includes('option 3') || text.includes('option three') || text.includes('third option') || text.includes('option c')) {
+    return { type: 'SELECT_OPTION_INDEX', index: 2, message: 'Selecting Option 3' };
+  }
+  if (text.includes('option 4') || text.includes('option four') || text.includes('fourth option') || text.includes('option d')) {
+    return { type: 'SELECT_OPTION_INDEX', index: 3, message: 'Selecting Option 4' };
   }
 
   return { type: 'UNKNOWN', text };

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { 
@@ -114,6 +114,18 @@ export default function QuizScreen({ onBack }) {
       handleAnswer(selectedIdx);
     }
   };
+
+  useEffect(() => {
+    const handleVoiceOption = (e) => {
+      const idx = e.detail;
+      if (typeof idx === 'number' && idx >= 0 && idx < options.length) {
+        toast.success(`Voice selected: Option ${idx + 1}`);
+        handleAnswer(idx);
+      }
+    };
+    window.addEventListener('voice-option-selected', handleVoiceOption);
+    return () => window.removeEventListener('voice-option-selected', handleVoiceOption);
+  }, [options, showResult, currentQuestion]);
 
   const restartQuiz = () => {
     setGameState('intro');

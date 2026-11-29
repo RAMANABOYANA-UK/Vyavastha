@@ -5,7 +5,7 @@ import {
   HelpCircle, ChevronRight, Navigation, AlertTriangle, Languages
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useUIStore, useVoiceStore } from '../../store';
+import { useUIStore, useVoiceStore, useAuthStore } from '../../store';
 import { parseVoiceCommand, playAudioChime } from '../../utils/voiceUtils';
 
 export default function GlobalVoiceAssistant({ onTriggerSOS }) {
@@ -132,6 +132,43 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
         speakerId: 'assistant',
         onEnd: () => {
           i18n.changeLanguage(intent.lang);
+          localStorage.setItem('userLanguage', intent.lang);
+          window.dispatchEvent(new CustomEvent('voice-language-selected', { detail: intent.lang }));
+          setAssistantOpen(false);
+        }
+      });
+    } else if (intent.type === 'SELECT_ROLE') {
+      setAssistantMessage(intent.message);
+      setFeedbackState('answering');
+      speak(intent.message, {
+        lang: i18n.language || 'en',
+        speakerId: 'assistant',
+        onEnd: () => {
+          window.dispatchEvent(new CustomEvent('voice-role-selected', { detail: intent.role }));
+          setAssistantOpen(false);
+        }
+      });
+    } else if (intent.type === 'SELECT_CATEGORY') {
+      setAssistantMessage(intent.message);
+      setFeedbackState('answering');
+      speak(intent.message, {
+        lang: i18n.language || 'en',
+        speakerId: 'assistant',
+        onEnd: () => {
+          window.dispatchEvent(new CustomEvent('voice-category-selected', { detail: intent.categoryId }));
+          setScreen('form');
+          setAssistantOpen(false);
+        }
+      });
+    } else if (intent.type === 'SELECT_OPTION_INDEX') {
+      setAssistantMessage(intent.message);
+      setFeedbackState('answering');
+      speak(intent.message, {
+        lang: i18n.language || 'en',
+        speakerId: 'assistant',
+        onEnd: () => {
+          window.dispatchEvent(new CustomEvent('voice-option-selected', { detail: intent.index }));
+          setAssistantOpen(false);
         }
       });
     }

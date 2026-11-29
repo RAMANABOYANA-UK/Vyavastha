@@ -39,10 +39,15 @@ export default function RoleSelectionScreen({ onSelectRole, initialRole }) {
   ];
 
   useEffect(() => {
-    if (!initialRole) return;
-    const index = roles.findIndex((role) => role.id === initialRole);
-    if (index >= 0) setSelectedIndex(index);
-  }, [initialRole]);
+    const handleVoiceRole = (e) => {
+      const roleId = e.detail;
+      if (roleId && onSelectRole) {
+        onSelectRole(roleId);
+      }
+    };
+    window.addEventListener('voice-role-selected', handleVoiceRole);
+    return () => window.removeEventListener('voice-role-selected', handleVoiceRole);
+  }, [onSelectRole]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {

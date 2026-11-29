@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import VoiceInputButton from '../voice/VoiceInputButton';
 
 const LANGUAGE_OPTIONS = [
@@ -52,6 +52,17 @@ const LanguageSelectionScreen = ({ onComplete }) => {
     localStorage.setItem('userLanguage', langCode);
     await i18n.changeLanguage(langCode);
   };
+
+  useEffect(() => {
+    const onVoiceLang = (e) => {
+      const code = e.detail;
+      if (code) {
+        handleLanguageSelect(code);
+      }
+    };
+    window.addEventListener('voice-language-selected', onVoiceLang);
+    return () => window.removeEventListener('voice-language-selected', onVoiceLang);
+  }, []);
 
   const handleContinue = async () => {
     const lang = selectedLang || 'en';
