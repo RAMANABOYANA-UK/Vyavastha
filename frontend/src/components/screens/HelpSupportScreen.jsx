@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, MessageCircle, Phone, Mail, FileText, AlertCirc
 import { useTranslation } from 'react-i18next';
 import TealHeader from '../TealHeader';
 import toast from 'react-hot-toast';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 export default function HelpSupportScreen({ onBack }) {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ export default function HelpSupportScreen({ onBack }) {
 
   const contactCards = [
     { icon: Phone, label: t('help.helpline'), value: t('help.helplineNumber'), color: 'bg-green-50 border-green-200', iconColor: 'text-green-600', action: () => window.open('tel:18001031234') },
-    { icon: Mail, label: t('help.help_email'), value: t('help.helpEmail'), color: 'bg-blue-50 border-blue-200', iconColor: 'text-blue-600', action: () => window.open('mailto:support@vyavastha.gov.in') },
+    { icon: Mail, label: t('help.help_email'), value: t('help.helpEmail'), color: 'bg-blue-50 border-blue-200', iconColor: 'text-blue-600', action: () => window.open('mailto:support@epraja.gov.in') },
     { icon: MessageCircle, label: t('help.liveChat'), value: t('help.liveChatHours'), color: 'bg-purple-50 border-purple-200', iconColor: 'text-purple-600', action: () => toast(t('help.liveChatOpening'), { icon: '💬' }) },
   ];
 
@@ -73,12 +74,19 @@ export default function HelpSupportScreen({ onBack }) {
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     className="w-full flex items-center justify-between px-4 py-3.5 text-left"
                   >
-                    <span className="font-semibold text-gray-800 text-sm pr-4 leading-snug">{item.q}</span>
-                    {openFaq === i ? (
-                      <ChevronUp size={18} className="text-teal flex-shrink-0" />
-                    ) : (
-                      <ChevronDown size={18} className="text-gray-400 flex-shrink-0" />
-                    )}
+                    <span className="font-semibold text-gray-800 text-sm pr-4 leading-snug flex-1">{item.q}</span>
+                    <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                      <VoiceReaderButton
+                        speakerId={`faq-${i}`}
+                        text={`Question: ${item.q}. Answer: ${item.a}`}
+                        size="sm"
+                      />
+                      {openFaq === i ? (
+                        <ChevronUp size={18} className="text-teal" />
+                      ) : (
+                        <ChevronDown size={18} className="text-gray-400" />
+                      )}
+                    </div>
                   </button>
                   {openFaq === i && (
                     <div className="px-4 pb-4 text-sm text-gray-600 leading-relaxed border-t border-gray-50 pt-3">

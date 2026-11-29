@@ -57,7 +57,7 @@
     "back": "Back"
   },
   "home": {
-    "title": "VYAVASTHA",
+    "title": "e-Praja",
     "subtitle": "Citizen Grievance Portal",
     "welcome": "Welcome",
     "recentComplaints": "Recent Complaints",
@@ -262,7 +262,7 @@
       },
       "q4": {
         "category": "Government Structure",
-        "question": "Which ministry handles the VYAVASTHA portal?",
+        "question": "Which ministry handles the e-Praja portal?",
         "options": ["Ministry of Urban Development", "Ministry of Housing and Urban Affairs", "Ministry of Environment", "Ministry of Health"]
       },
       "q5": {
@@ -273,3 +273,4 @@
     }
   }
 }
+

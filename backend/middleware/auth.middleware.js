@@ -1,6 +1,8 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.model.js';
 
+const JWT_SECRET = process.env.JWT_SECRET || 'vyavastha_default_jwt_secret_key_2026';
+
 // Protect routes - verify JWT token
 export const protect = async (req, res, next) => {
   let token;
@@ -8,7 +10,7 @@ export const protect = async (req, res, next) => {
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, JWT_SECRET);
       
       req.user = await User.findById(decoded.id).select('-password');
       
@@ -51,7 +53,7 @@ export const optionalAuth = async (req, res, next) => {
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, JWT_SECRET);
       req.user = await User.findById(decoded.id).select('-password');
     } catch (error) {
       // Token invalid, but continue without user
@@ -76,7 +78,7 @@ export const authorize = (...roles) => {
 
 // Generate JWT token
 export const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  return jwt.sign({ id }, JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRE || '30d'
   });
 };

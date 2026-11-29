@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import VoiceInputButton from '../voice/VoiceInputButton';
 
 const LANGUAGE_OPTIONS = [
   { code: 'en', name: 'English', native: 'English', flag: '🇺🇸' },
@@ -79,15 +80,23 @@ const LanguageSelectionScreen = ({ onComplete }) => {
           transition={{ duration: 0.4, delay: 0.05 }}
           className="mb-5"
         >
-          <div className="relative">
+          <div className="relative flex items-center">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={t('common.language')}
-              className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-sm text-slate-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+              placeholder={`${t('common.language')} (or tap mic to speak)...`}
+              className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-11 pr-12 text-sm text-slate-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
             />
+            <div className="absolute right-3 top-1/2 -translate-y-1/2">
+              <VoiceInputButton
+                fieldId="language-search"
+                onTranscript={(text) => setQuery(text)}
+                size="sm"
+                title="Voice search language"
+              />
+            </div>
           </div>
         </motion.div>
 

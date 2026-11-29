@@ -21,7 +21,7 @@
     "about": "O aplikaci"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Systém správy stížností"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Je poplatek za podání stížnosti?",
       "a6": "Ne, všechny služby jsou zcela zdarma. Žádné registrační nebo obslužné poplatky.",
       "q7": "Jak mohu poskytnout zpětnou vazbu?",
-      "a7": "Použijte formulář zpětné vazby v sekci Nápověda nebo odešlete e-mail na support@vyavastha.gov.in",
+      "a7": "Použijte formulář zpětné vazby v sekci Nápověda nebo odešlete e-mail na support@epraja.gov.in",
       "q8": "Jak si mohu resetovat heslo?",
       "a8": "Na přihlašovací obrazovce klikněte na 'Zapomenuté heslo' a postupujte podle pokynů zaslaných na vaši registrovanou e-mailovou adresu."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Kontaktní informace",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Po-Pá: 9-18",
       "response_time": "Doba odezvy: 24 hodin"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

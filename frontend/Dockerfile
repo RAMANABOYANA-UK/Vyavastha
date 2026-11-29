@@ -3,6 +3,11 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
+ARG VITE_API_URL=http://localhost:5000/api
+ARG VITE_ANALYZE_URL=http://localhost:8000
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_ANALYZE_URL=$VITE_ANALYZE_URL
+
 COPY package*.json ./
 
 RUN npm ci

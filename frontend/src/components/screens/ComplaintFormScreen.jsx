@@ -7,6 +7,8 @@ import { getLocationWithAddress } from '../../services/location';
 import { useImageAnalysis } from '../../hooks/useImageAnalysis';
 import LocationMap from '../LocationMap';
 import api from '../../services/api';
+import VoiceInputButton from '../voice/VoiceInputButton';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 export default function ComplaintFormScreen() {
   const { t } = useTranslation();
@@ -491,18 +493,35 @@ export default function ComplaintFormScreen() {
 
           {/* Description */}
           <div>
-            <label className="text-sm text-gray-500 mb-1.5 block">
-              {t('complaint.stepDescribeIssue')}
-            </label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="text-sm text-gray-500 block">
+                {t('complaint.stepDescribeIssue')}
+              </label>
+              <span className="text-xs text-teal-600 flex items-center gap-1 font-medium">
+                Tap mic to speak
+              </span>
+            </div>
             <div className="flex gap-2.5 items-start">
               <Info size={20} className="text-teal mt-2.5 shrink-0" />
-              <input
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe the issue..."
-                maxLength={500}
-                className="flex-1 border border-gray-300 rounded-lg px-3 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none focus:border-teal transition-colors"
-              />
+              <div className="flex-1 relative flex items-center">
+                <input
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Describe the issue... (or tap mic to speak)"
+                  maxLength={500}
+                  className="w-full border border-gray-300 rounded-lg pl-3 pr-10 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none focus:border-teal transition-colors"
+                />
+                <div className="absolute right-2">
+                  <VoiceInputButton
+                    fieldId="complaint-description"
+                    onTranscript={(text, isFinal) => {
+                      setDescription((prev) => (isFinal ? (prev ? `${prev} ${text}` : text) : text));
+                    }}
+                    title="Speak complaint description"
+                    size="sm"
+                  />
+                </div>
+              </div>
             </div>
             <div className="text-right text-xs text-gray-400 mt-1">
               {description.length}/500
@@ -545,9 +564,18 @@ export default function ComplaintFormScreen() {
                     <Sparkles size={16} className="text-indigo-600" />
                     <span className="text-sm font-bold text-indigo-800">AI</span>
                     {aiVisionResult.isCivicIssue ? (
-                      <span className="ml-auto px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full font-medium">
-                        ✓ {t('ai.validIssue')}
-                      </span>
+                      <div className="ml-auto flex items-center gap-1.5">
+                        <VoiceReaderButton
+                          speakerId="ai-vision-verdict"
+                          text={`AI analysis completed. Category is ${aiVisionResult.category}. Severity is ${aiVisionResult.severity}. Department is ${aiVisionResult.department}.`}
+                          size="sm"
+                          variant="pill"
+                          label="Listen"
+                        />
+                        <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full font-medium">
+                          ✓ {t('ai.validIssue')}
+                        </span>
+                      </div>
                     ) : (
                       <span className="ml-auto px-2 py-0.5 bg-red-100 text-red-700 text-xs rounded-full font-medium">
                         ✗ {t('ai.notCivicIssue')}

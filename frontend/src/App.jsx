@@ -33,6 +33,7 @@ import RateServiceScreen, { PublicRatingPage } from './components/screens/RateSe
 import CommunityScreen from './components/screens/CommunityScreen';
 import QuizScreen from './components/screens/QuizScreen';
 import BottomNav from './components/BottomNav';
+import GlobalVoiceAssistant from './components/voice/GlobalVoiceAssistant';
 
 // Main App Component (handles state-based navigation)
 function MainApp() {
@@ -80,7 +81,7 @@ function MainApp() {
     fetchCategories();
     
     // Check if user is already logged in (token can be stored under either key)
-    const token = localStorage.getItem('token') || localStorage.getItem('vyavastha_token');
+    const token = localStorage.getItem('token') || localStorage.getItem('epraja_token');
     if (token) {
       checkAuth().then((userData) => {
         // Keep splash/onboarding sequence intact; route decision happens after splash.
@@ -198,6 +199,7 @@ function MainApp() {
               {renderScreen()}
             </div>
             <BottomNav />
+            <GlobalVoiceAssistant />
           </div>
         </PhoneShell>
       </div>

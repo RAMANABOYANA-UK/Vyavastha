@@ -21,7 +21,7 @@
     "about": "Informacje"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "System Zarządzania Skargami"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Czy jest opłata za zgłoszenie skargi?",
       "a6": "Nie, wszystkie usługi są całkowicie bezpłatne. Brak opłat rejestracyjnych lub przetwarzania.",
       "q7": "Jak mogę wyrazić opinię?",
-      "a7": "Użyj formularza opinii w sekcji Pomoc lub wyślij e-mail na support@vyavastha.gov.in",
+      "a7": "Użyj formularza opinii w sekcji Pomoc lub wyślij e-mail na support@epraja.gov.in",
       "q8": "Jak zresetować hasło?",
       "a8": "Kliknij 'Zapomniałem hasła' na ekranie logowania i postępuj zgodnie z instrukcjami wysłanymi na Twój zarejestrowany adres e-mail."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Informacje Kontaktowe",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Pon-Pt: 9-18",
       "response_time": "Czas odpowiedzi: 24 godziny"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

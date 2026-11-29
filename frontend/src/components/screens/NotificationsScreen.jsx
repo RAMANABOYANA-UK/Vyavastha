@@ -3,6 +3,7 @@ import { FileText, CheckCircle, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import TealHeader from '../TealHeader';
 import { useNotificationsStore } from '../../store';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 export default function NotificationsScreen() {
   const [tab, setTab] = useState('unread');
@@ -17,7 +18,7 @@ export default function NotificationsScreen() {
     const onVisible = () => { if (document.visibilityState === 'visible') fetchNotifications(); };
     document.addEventListener('visibilitychange', onVisible);
     // Re-fetch on localStorage change (official wrote a demo notification in another tab)
-    const onStorage = (e) => { if (e.key === 'vyavastha_demo_notifications') fetchNotifications(); };
+    const onStorage = (e) => { if (e.key === 'epraja_demo_notifications') fetchNotifications(); };
     window.addEventListener('storage', onStorage);
     return () => {
       clearInterval(interval);
@@ -102,8 +103,17 @@ export default function NotificationsScreen() {
                   {getIcon(notification.type)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-gray-800 text-sm">
-                    {notification.title}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="font-semibold text-gray-800 text-sm">
+                      {notification.title}
+                    </div>
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <VoiceReaderButton
+                        speakerId={`notif-${notification._id}`}
+                        text={`${notification.title}. ${notification.message}.`}
+                        size="sm"
+                      />
+                    </div>
                   </div>
                   <div className="text-gray-500 text-xs mt-1 leading-relaxed">
                     {notification.message}

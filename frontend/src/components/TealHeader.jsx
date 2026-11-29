@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
+import VoiceReaderButton from './voice/VoiceReaderButton';
 
-export default function TealHeader({ title, onBack }) {
+export default function TealHeader({ title, onBack, rightAction }) {
   return (
     <div className="bg-gradient-to-r from-purple-500 via-purple-600 to-amber-500 text-white px-4 py-3.5 flex items-center gap-3 justify-between shrink-0 shadow-lg" style={{
       boxShadow: '0 4px 15px rgba(139, 92, 246, 0.4)'
@@ -16,7 +17,17 @@ export default function TealHeader({ title, onBack }) {
         )}
         <span className="font-bold text-lg font-rajdhani animate-fade-in">{title}</span>
       </div>
-      <div className="w-10" />
+      <div className="flex items-center gap-2">
+        {title && (
+          <VoiceReaderButton 
+            speakerId={`header-${title}`} 
+            text={title} 
+            size="sm" 
+            className="bg-white/20 text-white border-white/30 hover:bg-white/30" 
+          />
+        )}
+        {rightAction}
+      </div>
     </div>
   );
 }

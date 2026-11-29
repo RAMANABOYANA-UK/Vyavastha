@@ -23,7 +23,7 @@ import hashlib
 from functools import lru_cache
 from transformers import CLIPProcessor, CLIPModel
 
-app = FastAPI(title="VYAVASTHA Civic Issue Detector")
+app = FastAPI(title="e-Praja Civic Issue Detector")
 
 app.add_middleware(
     CORSMiddleware,

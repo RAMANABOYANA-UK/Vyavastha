@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Vyavastha",
+    "appName": "e-Praja",
     "appSubtitle": "市民苦情ポータル",
     "welcome": "ようこそ",
     "loading": "読み込み中",
@@ -22,7 +22,7 @@
     "activeCitizen": "活動的な市民"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "市民ガバナンスポータル",
     "initializing": "システムを初期化しています",
     "digitalIndia": "デジタルインド計画"
@@ -46,7 +46,7 @@
     "buildBetter": "あなたの声がより良いインフラを構築します",
     "reportTrack": "報告。追跡。変換。",
     "aiPowered": "AI駆動の市民参加プラットフォーム",
-    "vyavasthaPortal": "VYAVASTHA - 市民苦情ポータル",
+    "vyavasthaPortal": "e-Praja - 市民苦情ポータル",
     "posted": "投稿済み",
     "resolved": "解決済み",
     "yourRank": "あなたのランク",
@@ -69,7 +69,7 @@
     "waterServicesDesc": "給水と衛生問題に対応"
   },
   "auth": {
-    "welcomeTitle": "VYAVASTHAへようこそ",
+    "welcomeTitle": "e-Prajaへようこそ",
     "welcomeSubtitle": "市民苦情管理",
     "loginButton": "ログイン",
     "loginDesc": "すでにアカウントをお持ちですか? ログイン",
@@ -115,7 +115,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -190,7 +190,7 @@
     "about_app": "About App",
     "switch_role": "Switch Role",
     "logout": "Logout",
-    "welcome_vyavastha": "Welcome to VYAVASTHA",
+    "welcome_epraja": "Welcome to e-Praja",
     "login_to_track": "Login or register to track your complaints and earn rewards",
     "login_register": "Login / Register",
     "loggedOutSuccessfully": "正常にログアウトしました",
@@ -326,7 +326,7 @@
       "q6": "苦情の提出に料金はありますか?",
       "a6": "いいえ、すべてのサービスは完全に無料です。登録費または処理費はありません。",
       "q7": "フィードバックはどのように提供できますか?",
-      "a7": "ヘルプセクションのフィードバックフォームを使用するか、support@vyavastha.gov.inにメールを送信してください。",
+      "a7": "ヘルプセクションのフィードバックフォームを使用するか、support@epraja.gov.inにメールを送信してください。",
       "q8": "パスワードをリセットするにはどうすればよいですか?",
       "a8": "ログイン画面の'パスワードを忘れた'をクリックし、登録されたメールアドレスに送信された指示に従ってください。"
     },
@@ -342,9 +342,9 @@
     },
     "contactInfo": "連絡先情報",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "月〜金: 9-18",
       "response_time": "応答時間: 24時間"
     }
@@ -392,3 +392,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

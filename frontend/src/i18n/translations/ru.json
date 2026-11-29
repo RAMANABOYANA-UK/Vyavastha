@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Vyavastha",
+    "appName": "e-Praja",
     "appSubtitle": "Портал жалоб граждан",
     "welcome": "Добро пожаловать",
     "loading": "Загрузка",
@@ -22,7 +22,7 @@
     "activeCitizen": "Активный гражданин"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Портал управления гражданами",
     "initializing": "Инициализация системы",
     "digitalIndia": "Инициатива Digital India"
@@ -46,7 +46,7 @@
     "buildBetter": "Ваш голос строит лучшую инфраструктуру",
     "reportTrack": "Сообщить. Отслеживать. Трансформировать.",
     "aiPowered": "Платформа гражданского участия на основе ИИ",
-    "vyavasthaPortal": "VYAVASTHA - Портал жалоб граждан",
+    "vyavasthaPortal": "e-Praja - Портал жалоб граждан",
     "posted": "Опубликовано",
     "resolved": "Разрешено",
     "yourRank": "Ваше Звание",
@@ -69,7 +69,7 @@
     "waterServicesDesc": "Решайте проблемы водоснабжения и санитарии"
   },
   "auth": {
-    "welcomeTitle": "Добро пожаловать в VYAVASTHA",
+    "welcomeTitle": "Добро пожаловать в e-Praja",
     "welcomeSubtitle": "Управление жалобами граждан",
     "loginButton": "Вход",
     "loginDesc": "Уже есть аккаунт? Войдите",
@@ -115,7 +115,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -190,7 +190,7 @@
     "about_app": "About App",
     "switch_role": "Switch Role",
     "logout": "Logout",
-    "welcome_vyavastha": "Welcome to VYAVASTHA",
+    "welcome_epraja": "Welcome to e-Praja",
     "login_to_track": "Login or register to track your complaints and earn rewards",
     "login_register": "Login / Register",
     "loggedOutSuccessfully": "Успешно вышли из системы",
@@ -326,7 +326,7 @@
       "q6": "Есть ли плата за подачу жалобы?",
       "a6": "Нет, все услуги полностью бесплатны. Никаких регистрационных или процессуальных сборов.",
       "q7": "Как я могу оставить отзыв?",
-      "a7": "Используйте форму обратной связи в разделе Помощь или отправьте письмо на support@vyavastha.gov.in",
+      "a7": "Используйте форму обратной связи в разделе Помощь или отправьте письмо на support@epraja.gov.in",
       "q8": "Как я могу сбросить пароль?",
       "a8": "Нажмите 'Забыли пароль' на экране входа и следуйте инструкциям, отправленным на ваш зарегистрированный адрес электронной почты."
     },
@@ -342,9 +342,9 @@
     },
     "contactInfo": "Контактная информация",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Пн-Пт: 9-18",
       "response_time": "Время ответа: 24 часа"
     }
@@ -392,3 +392,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

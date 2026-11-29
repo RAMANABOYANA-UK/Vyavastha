@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Vyavastha",
+    "appName": "e-Praja",
     "appSubtitle": "市民投诉门户",
     "welcome": "欢迎",
     "loading": "加载中",
@@ -22,7 +22,7 @@
     "activeCitizen": "活跃市民"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "市民治理门户",
     "initializing": "正在初始化系统",
     "digitalIndia": "数字印度计划"
@@ -46,7 +46,7 @@
     "buildBetter": "您的声音打造更好的基础设施",
     "reportTrack": "报告。追踪。转变。",
     "aiPowered": "AI驱动的市民参与平台",
-    "vyavasthaPortal": "VYAVASTHA - 市民投诉门户",
+    "vyavasthaPortal": "e-Praja - 市民投诉门户",
     "posted": "已发布",
     "resolved": "已解决",
     "yourRank": "您的等级",
@@ -69,7 +69,7 @@
     "waterServicesDesc": "解决供水和卫生问题"
   },
   "auth": {
-    "welcomeTitle": "欢迎来到 VYAVASTHA",
+    "welcomeTitle": "欢迎来到 e-Praja",
     "welcomeSubtitle": "公民投诉管理",
     "loginButton": "登录",
     "loginDesc": "已有帐户? 登录",
@@ -115,7 +115,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -175,7 +175,7 @@
     "about_app": "About App",
     "switch_role": "Switch Role",
     "logout": "Logout",
-    "welcome_vyavastha": "Welcome to VYAVASTHA",
+    "welcome_epraja": "Welcome to e-Praja",
     "login_to_track": "Login or register to track your complaints and earn rewards",
     "login_register": "Login / Register",
     "loggedOutSuccessfully": "成功退出",
@@ -311,7 +311,7 @@
       "q6": "提交投诉是否需要付费?",
       "a6": "否,所有服务都是完全免费的。无需注册或处理费用。",
       "q7": "如何提供反馈?",
-      "a7": "使用帮助部分中的反馈表格或发送电子邮件至support@vyavastha.gov.in",
+      "a7": "使用帮助部分中的反馈表格或发送电子邮件至support@epraja.gov.in",
       "q8": "如何重置密码?",
       "a8": "在登录屏幕上点击'忘记密码',然后按照发送到您注册电子邮件地址的说明操作。"
     },
@@ -327,9 +327,9 @@
     },
     "contactInfo": "联系信息",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "周一至周五: 9-18",
       "response_time": "响应时间: 24小时"
     }
@@ -377,3 +377,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

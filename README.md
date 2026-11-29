@@ -1,24 +1,24 @@
 <div align="center">
 
-# VYAVASTHA (व्यवस्था)
+# e-Praja (ई-प्रजा)
 ### AI-Powered Citizen Grievance Portal
 
 </div>
 
 ---
 
-##  The Problem
+## 🛑 The Problem
 
 Every day, millions of citizens worldwide face:
--  Broken roads and dangerous potholes
--  Water supply failures and sewage leaks
--  Power outages with no resolution timeline
--  Overflowing garbage with zero accountability
+- 🕳️ Broken roads and dangerous potholes
+- 🚰 Water supply failures and sewage leaks
+- 💡 Power outages with no resolution timeline
+- 🗑️ Overflowing garbage with zero accountability
 
 **Civic complaint systems are broken everywhere.**
 Paper forms, zero transparency, no follow-up, no accountability.
 
-**VYAVASTHA changes that — for every citizen, in every city, across the world.**
+**e-Praja changes that — for every citizen, in every city, across the world.**
 
 ---
 
@@ -116,7 +116,7 @@ No complaint is ever ignored. Runs every midnight automatically.
 
 ##  Multilingual Support
 
-VYAVASTHA supports 25 languages including:
+e-Praja supports 25 languages including:
 Hindi, Tamil, Kannada, Bengali, Marathi, Gujarati,
 Spanish, French, German, Italian, Portuguese,
 Japanese, Korean, Chinese, Arabic, and more.

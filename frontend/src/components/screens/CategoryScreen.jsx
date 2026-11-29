@@ -2,6 +2,7 @@ import TealHeader from '../TealHeader';
 import { useUIStore, useComplaintsStore } from '../../store';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 export default function CategoryScreen() {
   const { t } = useTranslation();
   const { setScreen, setSelectedCategory, setActiveTab } = useUIStore();
@@ -76,13 +77,18 @@ export default function CategoryScreen() {
               }`}>
                 {cat.icon}
               </div>
-              <span className={`font-semibold text-[15px] ${
+              <span className={`font-semibold text-[15px] flex-1 ${
                 selectedIndex === index
                   ? 'text-teal-900'
                   : 'text-gray-800'
               }`}>
                 {cat.label}
               </span>
+              <VoiceReaderButton
+                speakerId={`cat-${cat.id}`}
+                text={cat.label}
+                size="sm"
+              />
             </div>
           ))}
         </div>

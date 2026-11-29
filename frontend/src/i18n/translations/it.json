@@ -21,7 +21,7 @@
     "about": "Informazioni"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Sistema di Gestione dei Reclami"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "C'è una tassa per presentare un reclamo?",
       "a6": "No, tutti i servizi sono completamente gratuiti. Nessuna tassa di registrazione o elaborazione.",
       "q7": "Come posso fornire feedback?",
-      "a7": "Utilizza il modulo di feedback nella sezione Aiuto o invia un'email a support@vyavastha.gov.in",
+      "a7": "Utilizza il modulo di feedback nella sezione Aiuto o invia un'email a support@epraja.gov.in",
       "q8": "Come faccio a reimpostare la mia password?",
       "a8": "Fai clic su 'Password dimenticata' nella schermata di accesso e segui le istruzioni inviate al tuo indirizzo email registrato."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Informazioni di Contatto",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Lun-Ven: 9-18",
       "response_time": "Tempo di risposta: 24 ore"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

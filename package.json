@@ -1,7 +1,7 @@
 {
-  "name": "vyavastha-app",
+  "name": "epraja-app",
   "version": "1.0.0",
-  "description": "VYAVASTHA - AI-Powered Citizen Grievance Portal built for LovHack Season 2",
+  "description": "e-Praja - AI-Powered Citizen Grievance Portal",
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",

@@ -21,7 +21,7 @@
     "about": "Om"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Klagomålhanteringssystem"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Finns det en avgift för att lämna ett klagomål?",
       "a6": "Nej, all service är helt fri. Ingen registrerings- eller behandlingsavgift.",
       "q7": "Hur kan jag ge feedback?",
-      "a7": "Använd feedbackformuläret i avsnittet Hjälp eller skicka ett e-postmeddelande till support@vyavastha.gov.in",
+      "a7": "Använd feedbackformuläret i avsnittet Hjälp eller skicka ett e-postmeddelande till support@epraja.gov.in",
       "q8": "Hur återställer jag mitt lösenord?",
       "a8": "Klicka på 'Glömt lösenord' på inloggningsskärmen och följ instruktionerna skickade till din registrerade e-postadress."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Kontaktinformation",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Mån-Fre: 9-18",
       "response_time": "Svarstid: 24 timmar"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

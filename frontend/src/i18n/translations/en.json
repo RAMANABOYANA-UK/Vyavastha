@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Vyavastha",
+    "appName": "e-Praja",
     "appSubtitle": "Citizen Grievance Portal",
     "welcome": "Welcome",
     "loading": "Loading",
@@ -22,7 +22,7 @@
     "activeCitizen": "Active Citizen"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Citizen Governance Portal",
     "initializing": "Initializing System",
     "digitalIndia": "Digital India Initiative"
@@ -46,7 +46,7 @@
     "buildBetter": "Your voice builds better infrastructure",
     "reportTrack": "Report. Track. Transform.",
     "aiPowered": "AI-powered civic engagement",
-    "vyavasthaPortal": "VYAVASTHA - Citizen Grievance Portal",
+    "vyavasthaPortal": "e-Praja - Citizen Grievance Portal",
     "posted": "Posted",
     "resolved": "Resolved",
     "yourRank": "Your Rank",
@@ -62,7 +62,7 @@
     "featuredInitiatives": "Featured Initiatives"
   },
   "auth": {
-    "welcomeTitle": "Welcome to VYAVASTHA",
+    "welcomeTitle": "Welcome to e-Praja",
     "welcomeSubtitle": "Citizen Grievance Management",
     "loginButton": "Login",
     "loginDesc": "Already have an account? Sign in",
@@ -77,7 +77,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -182,7 +182,7 @@
     "about_app": "About App",
     "switch_role": "Switch Role",
     "logout": "Logout",
-    "welcome_vyavastha": "Welcome to VYAVASTHA",
+    "welcome_epraja": "Welcome to e-Praja",
     "login_to_track": "Login or register to track your complaints and earn rewards",
     "login_register": "Login / Register"
   },
@@ -261,3 +261,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

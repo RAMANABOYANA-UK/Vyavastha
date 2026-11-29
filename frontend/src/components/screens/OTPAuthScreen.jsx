@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
 import { getLocationWithAddress } from '../../services/location';
+import VoiceInputButton from '../voice/VoiceInputButton';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 const OTP_LENGTH = 6;
 
@@ -152,8 +154,8 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
             points: 100,
             complaintsPosted: 5,
           };
-          localStorage.setItem('vyavastha_token', 'demo_token_' + Date.now());
-          localStorage.setItem('vyavastha_demo_user', JSON.stringify(mockUser));
+          localStorage.setItem('epraja_token', 'demo_token_' + Date.now());
+          localStorage.setItem('epraja_demo_user', JSON.stringify(mockUser));
           onSuccess(mockUser);
         } else {
           setStep('details');
@@ -184,7 +186,7 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
           });
           
           if (loginResponse.success) {
-            localStorage.setItem('vyavastha_token', loginResponse.token);
+            localStorage.setItem('epraja_token', loginResponse.token);
             onSuccess(loginResponse.data);
           }
         } else {
@@ -265,7 +267,7 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
       if (response.success) {
         toast.success(t('common.success'));
         // Token is nested inside response.data for the register endpoint
-        localStorage.setItem('vyavastha_token', response.data.token);
+        localStorage.setItem('epraja_token', response.data.token);
         onSuccess(response.data);
       }
     } catch (error) {
@@ -282,8 +284,8 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
           complaintsPosted: 0,
           location: formData.location,
         };
-        localStorage.setItem('vyavastha_token', demoToken);
-        localStorage.setItem('vyavastha_demo_user', JSON.stringify(demoUser));
+        localStorage.setItem('epraja_token', demoToken);
+        localStorage.setItem('epraja_demo_user', JSON.stringify(demoUser));
         toast.success(t('common.success'));
         onSuccess(demoUser);
       } else {
@@ -393,28 +395,54 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
             </div>
 
             {authType === 'phone' ? (
-              <div className="flex gap-2">
+              <div className="flex gap-2 items-center">
                 <div className="px-4 py-3 bg-gray-100 rounded-xl text-gray-600 font-semibold whitespace-nowrap">
                   +91
                 </div>
-                <input
-                  type="tel"
-                  value={identifier}
-                  onChange={e => setIdentifier(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                  placeholder="9876543210"
-                  className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal outline-none text-lg"
-                  autoFocus
-                />
+                <div className="flex-1 relative flex items-center">
+                  <input
+                    type="tel"
+                    value={identifier}
+                    onChange={e => setIdentifier(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                    placeholder="9876543210"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal outline-none text-lg pr-10"
+                    autoFocus
+                  />
+                  <div className="absolute right-2">
+                    <VoiceInputButton
+                      fieldId="auth-phone"
+                      onTranscript={(text) => {
+                        const digits = text.replace(/\D/g, '').slice(0, 10);
+                        if (digits) setIdentifier(digits);
+                      }}
+                      size="sm"
+                      title="Speak phone number"
+                    />
+                  </div>
+                </div>
               </div>
             ) : (
-              <input
-                type="email"
-                value={identifier}
-                onChange={e => setIdentifier(e.target.value)}
-                placeholder="your@email.com"
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal outline-none text-lg"
-                autoFocus
-              />
+              <div className="relative flex items-center">
+                <input
+                  type="email"
+                  value={identifier}
+                  onChange={e => setIdentifier(e.target.value)}
+                  placeholder="your@email.com"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal outline-none text-lg pr-10"
+                  autoFocus
+                />
+                <div className="absolute right-2">
+                  <VoiceInputButton
+                    fieldId="auth-email"
+                    onTranscript={(text) => {
+                      const cleanEmail = text.replace(/\s+/g, '').toLowerCase();
+                      setIdentifier(cleanEmail);
+                    }}
+                    size="sm"
+                    title="Speak email address"
+                  />
+                </div>
+              </div>
             )}
 
             <button

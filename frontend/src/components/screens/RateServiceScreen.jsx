@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { buildRatingUrl, getBaseUrl, detectLanIp } from '../../config/ngrok';
+import VoiceInputButton from '../voice/VoiceInputButton';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 // Demo service data — shown when no services exist in the DB yet.
 // Each serviceId must be unique; the QR code encodes /rate/<serviceId>.
@@ -211,11 +213,21 @@ export function PublicRatingPage({ serviceId, onClose }) {
 
           {/* Comment */}
           <div>
-            <h4 className="font-medium text-gray-700 mb-2">Additional comments</h4>
+            <div className="flex items-center justify-between mb-2">
+              <h4 className="font-medium text-gray-700">Additional comments</h4>
+              <VoiceInputButton
+                fieldId="public-rate-comment"
+                onTranscript={(text, isFinal) => {
+                  setComment((prev) => (isFinal ? (prev ? `${prev} ${text}` : text) : text));
+                }}
+                size="sm"
+                title="Speak your comments"
+              />
+            </div>
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Share your experience..."
+              placeholder="Share your experience (or tap mic to speak)..."
               rows={3}
               className="w-full p-4 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
             />
@@ -231,7 +243,7 @@ export function PublicRatingPage({ serviceId, onClose }) {
         </div>
 
         <p className="text-center text-gray-400 text-sm mt-6">
-          Powered by VYAVASTHA - Citizen Feedback System
+          Powered by e-Praja - Citizen Feedback System
         </p>
       </div>
     </div>
@@ -552,7 +564,7 @@ export default function RateServiceScreen({ onBack }) {
                   Open this page on your PC using your <strong>WiFi IP</strong> instead of localhost:
                 </p>
                 <p className="text-xs font-mono bg-amber-100 px-3 py-2 rounded-lg mt-2 text-amber-900 select-all break-all">
-                  http://{window.__VYAVASTHA_LAN_IP || '<your-wifi-ip>'}:{window.location.port || '5173'}
+                  http://{window.__EPRAJA_LAN_IP || '<your-wifi-ip>'}:{window.location.port || '5173'}
                 </p>
                 <p className="text-[11px] text-amber-600 mt-2">
                   To find your IP: open a terminal → run <code className="bg-amber-100 px-1 rounded">ipconfig</code> → look for "IPv4 Address" under your WiFi adapter.
@@ -882,11 +894,21 @@ export default function RateServiceScreen({ onBack }) {
 
               {/* Comment */}
               <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                <h4 className="font-bold text-gray-800 mb-3">Additional Comments</h4>
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="font-bold text-gray-800">Additional Comments</h4>
+                  <VoiceInputButton
+                    fieldId="rate-service-comment"
+                    onTranscript={(text, isFinal) => {
+                      setComment((prev) => (isFinal ? (prev ? `${prev} ${text}` : text) : text));
+                    }}
+                    size="sm"
+                    title="Speak your comments"
+                  />
+                </div>
                 <textarea
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Share your experience to help others..."
+                  placeholder="Share your experience to help others (or tap mic to speak)..."
                   rows={3}
                   className="w-full p-4 bg-gray-50 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none border border-gray-200"
                 />

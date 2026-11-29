@@ -52,7 +52,7 @@ export const reverseGeocode = async (latitude, longitude) => {
       {
         headers: {
           'Accept-Language': 'en',
-          'User-Agent': 'VYAVASTHAApp/1.0'
+          'User-Agent': 'e-PrajaApp/1.0'
         }
       }
     );

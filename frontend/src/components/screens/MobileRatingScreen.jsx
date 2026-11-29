@@ -301,7 +301,7 @@ export default function MobileRatingScreen() {
           borderRadius: 14, padding: '14px 24px',
           fontSize: 13, color: '#4ade80', fontWeight: 600
         }}>
-          🇮🇳 VYAVASTHA — व्यवस्था · Citizen Grievance Portal
+          🇮🇳 e-Praja — ई-प्रजा · Citizen Grievance Portal
         </div>
         
         <style>{`
@@ -535,7 +535,7 @@ export default function MobileRatingScreen() {
           {submitting ? '⏳ Submitting...' : '⭐ Submit Rating'}
         </button>
 
-        {/* VYAVASTHA Branding */}}
+        {/* e-Praja Branding */}
         <div style={{ textAlign: 'center', marginTop: 28 }}>
           <div style={{ fontSize: 11, color: '#9ca3af', marginBottom: 4 }}>
             Powered by
@@ -544,7 +544,7 @@ export default function MobileRatingScreen() {
             fontSize: 15, fontWeight: 800,
             color: '#0D4F44', marginBottom: 4
           }}>
-            VYAVASTHA — व्यवस्था
+            e-Praja — ई-प्रजा
           </div>
           <div style={{ fontSize: 11, color: '#9ca3af' }}>
             Citizen Grievance Portal · Digital India 🇮🇳

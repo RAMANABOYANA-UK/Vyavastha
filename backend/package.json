@@ -1,7 +1,7 @@
 {
-  "name": "vyavastha-backend",
+  "name": "epraja-backend",
   "version": "1.0.0",
-  "description": "VYAVASTHA Backend - Citizen Grievance Portal",
+  "description": "e-Praja Backend - Citizen Grievance Portal",
   "main": "server.js",
   "type": "module",
   "scripts": {

@@ -21,7 +21,7 @@
     "about": "אודות"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "מערכת ניהול תלונות"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "האם יש עלות להגשת תלונה?",
       "a6": "לא, כל השירותים ללא תשלום לגמרי. אין עלויות רישום או עיבוד.",
       "q7": "כיצד יכול אני לספק משוב?",
-      "a7": "השתמש בטופס המשוב בקטע עזרה או שלח דוא'ל אל support@vyavastha.gov.in",
+      "a7": "השתמש בטופס המשוב בקטע עזרה או שלח דוא'ל אל support@epraja.gov.in",
       "q8": "כיצד אוכל לאפס את הסיסמה שלי?",
       "a8": "לחץ על 'שכחת סיסמה' במסך הכניסה וצע את ההנחיות המשלוחות לכתובת דוא'ל רשומה שלך."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "פרטי יצירת קשר",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "ב-ה: 9-18",
       "response_time": "זמן תגובה: 24 שעות"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

@@ -43,7 +43,7 @@ export default function ProfileScreen() {
           <div className="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center text-5xl mb-4">
             👤
           </div>
-          <h3 className="font-bold text-lg text-gray-700">{t('profile.welcome_vyavastha')}</h3>
+          <h3 className="font-bold text-lg text-gray-700">{t('profile.welcome_epraja')}</h3>
           <p className="text-gray-500 text-sm text-center mt-2 mb-6">
             {t('profile.login_to_track')}
           </p>

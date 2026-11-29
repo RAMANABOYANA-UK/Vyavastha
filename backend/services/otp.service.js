@@ -65,9 +65,9 @@ export const sendEmailOTP = async (email, otp) => {
     const transporter = createTransporter();
     
     const mailOptions = {
-      from: `"VYAVASTHA Portal" <${process.env.EMAIL_USER}>`,  
+      from: `"e-Praja Portal" <${process.env.EMAIL_USER}>`,  
       to: email,
-      subject: '🔐 Your OTP for VYAVASTHA Portal',
+      subject: '🔐 Your OTP for e-Praja Portal',
       html: `
         <!DOCTYPE html>
         <html>
@@ -85,8 +85,8 @@ export const sendEmailOTP = async (email, otp) => {
         <body>
           <div class="container">
             <div class="header">
-              <h1 style="margin: 0; color: #1a1a1a; font-size: 24px;">🏡️ VYAVASTHA Portal</h1>
-              <p style="margin: 10px 0 0; color: #333;">प्रजा - Citizen Grievance Management</p>
+              <h1 style="margin: 0; color: #1a1a1a; font-size: 24px;">🏡️ e-Praja Portal</h1>
+              <p style="margin: 10px 0 0; color: #333;">ई-प्रजा - Citizen Grievance Management</p>
             </div>
             <div class="content">
               <h2 style="color: #333; margin-top: 0;">Verify Your Account</h2>
@@ -102,7 +102,7 @@ export const sendEmailOTP = async (email, otp) => {
               </div>
             </div>
             <div class="footer">
-              <p>This is an automated message from VYAVASTHA Portal.</p>
+              <p>This is an automated message from e-Praja Portal.</p>
               <p>स्वच्छ भारत • सुंदर भारत</p>
               <p style="margin-top: 10px;">© 2026 Digital India Initiative</p>
             </div>
@@ -110,7 +110,7 @@ export const sendEmailOTP = async (email, otp) => {
         </body>
         </html>
       `,
-      text: `Your OTP for VYAVASTHA Portal is: ${otp}\n\nThis OTP is valid for 5 minutes.\n\nDo not share this OTP with anyone.`,
+      text: `Your OTP for e-Praja Portal is: ${otp}\n\nThis OTP is valid for 5 minutes.\n\nDo not share this OTP with anyone.`,
     };
     
     await transporter.sendMail(mailOptions);

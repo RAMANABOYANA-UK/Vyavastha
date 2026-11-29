@@ -105,7 +105,7 @@ app.use('/api/ai', aiRoutes);
 app.get('/api/health', (req, res) => {
   res.json({ 
     status: 'ok', 
-    message: 'VYAVASTHA API is running',
+    message: 'e-Praja API is running',
     timestamp: new Date().toISOString()
   });
 });

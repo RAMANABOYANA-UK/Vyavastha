@@ -21,7 +21,7 @@
     "about": "Tungkol sa"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Sistema ng Pamamahala ng Reklamo"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "May bayad ba para magsumite ng reklamo?",
       "a6": "Hindi, lahat ng serbisyo ay lubhang libre. Walang bayad sa pagpaparehistro o pagpoproseso.",
       "q7": "Paano ako maaaring magbigay ng feedback?",
-      "a7": "Gamitin ang feedback form sa seksyon na Tulong o magpadala ng email sa support@vyavastha.gov.in",
+      "a7": "Gamitin ang feedback form sa seksyon na Tulong o magpadala ng email sa support@epraja.gov.in",
       "q8": "Paano ako makakabalik sa aking password?",
       "a8": "I-click ang 'Nakalimutan ang password' sa login screen at sundin ang mga tagubilin na ipinapadala sa iyong naka-register na email address."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Impormasyon sa Makipag-ugnayan",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Lun-Biy: 9-18",
       "response_time": "Oras ng Tugon: 24 oras"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

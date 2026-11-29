@@ -1,8 +1,10 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import { Package, Clock, CheckCircle, XCircle, AlertCircle, Search, Calendar } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import TealHeader from '../TealHeader';
 import { useComplaintsStore, useUIStore, useAuthStore } from '../../store';
+import VoiceInputButton from '../voice/VoiceInputButton';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 const statusConfig = {
   pending: { color: 'bg-amber-100 text-amber-700', icon: Clock, label: 'Pending' },
@@ -153,17 +155,52 @@ export default function ComplaintsScreen() {
     setScreen('category');
   };
 
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredComplaints = myComplaints.filter((c) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      (c.complaintId && c.complaintId.toLowerCase().includes(query)) ||
+      (c.categoryLabel && c.categoryLabel.toLowerCase().includes(query)) ||
+      (c.description && c.description.toLowerCase().includes(query)) ||
+      (c.status && c.status.toLowerCase().includes(query))
+    );
+  });
+
   return (
     <div className="flex-1 flex flex-col">
       <TealHeader title={t('complaints.postedComplaints')} />
+
+      {/* Voice-enabled Search Bar */}
+      <div className="px-3.5 pt-3 pb-1">
+        <div className="relative flex items-center bg-white rounded-xl border border-gray-200 px-3 py-2 shadow-sm">
+          <Search size={16} className="text-gray-400 mr-2 shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search complaints or tap mic..."
+            className="w-full text-xs text-gray-800 placeholder:text-gray-400 outline-none pr-8 bg-transparent"
+          />
+          <div className="absolute right-2">
+            <VoiceInputButton
+              fieldId="complaints-search"
+              onTranscript={(text) => setSearchQuery(text)}
+              size="sm"
+              title="Voice search complaints"
+            />
+          </div>
+        </div>
+      </div>
 
       {isLoading && myComplaints.length === 0 ? (
         <div className="flex-1 flex items-center justify-center">
           <div className="animate-spin w-8 h-8 border-4 border-teal border-t-transparent rounded-full" />
         </div>
-      ) : myComplaints.length > 0 ? (
+      ) : filteredComplaints.length > 0 ? (
         <div className="flex-1 overflow-y-auto pb-20 p-3.5">
-          {myComplaints.map((complaint) => {
+          {filteredComplaints.map((complaint) => {
             const status = statusConfig[complaint.status] || statusConfig.pending;
             const StatusIcon = status.icon;
             // Latest official update = last timeline entry that isn't the initial 'pending' filing
@@ -171,6 +208,8 @@ export default function ComplaintsScreen() {
             const officialUpdates = timeline.filter(e => e.status !== 'pending' || timeline.indexOf(e) > 0);
             const latestUpdate = officialUpdates.length > 0 ? officialUpdates[officialUpdates.length - 1] : null;
             
+            const speechText = `Complaint ID ${complaint.complaintId}. Category: ${complaint.categoryLabel}. Status: ${getStatusLabel(complaint.status)}. Description: ${complaint.description || 'No description'}.`;
+
             return (
               <div
                 key={complaint._id}
@@ -186,9 +225,17 @@ export default function ComplaintsScreen() {
                       {complaint.categoryLabel}
                     </div>
                   </div>
-                  <div className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 ${status.color}`}>
-                    <StatusIcon size={12} />
-                    {getStatusLabel(complaint.status)}
+                  <div className="flex items-center gap-1.5">
+                    <VoiceReaderButton
+                      speakerId={`complaint-${complaint._id}`}
+                      text={speechText}
+                      size="sm"
+                      label="Listen"
+                    />
+                    <div className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 ${status.color}`}>
+                      <StatusIcon size={12} />
+                      {getStatusLabel(complaint.status)}
+                    </div>
                   </div>
                 </div>
 

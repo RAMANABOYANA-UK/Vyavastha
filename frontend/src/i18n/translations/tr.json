@@ -21,7 +21,7 @@
     "about": "Hakkında"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Şikayet Yönetim Sistemi"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Şikayet kaydetmek için ücret var mı?",
       "a6": "Hayır, tüm hizmetler tamamen ücretsizdir. Hiçbir kayıt veya işlem ücreti yoktur.",
       "q7": "Geri bildirim nasıl sağlayabilirim?",
-      "a7": "Yardım bölümündeki geri bildirim formunu kullanın veya support@vyavastha.gov.in adresine e-posta gönderin",
+      "a7": "Yardım bölümündeki geri bildirim formunu kullanın veya support@epraja.gov.in adresine e-posta gönderin",
       "q8": "Parolamı nasıl sıfırlayabilirim?",
       "a8": "Giriş ekranında 'Parolayı Unuttum' seçeneğine tıklayın ve kayıtlı e-posta adresinize gönderilen talimatları izleyin."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "İletişim Bilgileri",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Pzt-Cum: 9-18",
       "response_time": "Yanıt süresi: 24 saat"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

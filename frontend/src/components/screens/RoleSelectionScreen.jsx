@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { User, Shield, Building2, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 export default function RoleSelectionScreen({ onSelectRole, initialRole }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -77,9 +78,16 @@ export default function RoleSelectionScreen({ onSelectRole, initialRole }) {
           <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center shadow-xl">
             <span className="text-3xl">🏛️</span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">
-            Citizen Grievance Portal
-          </h1>
+          <div className="flex items-center justify-center gap-2">
+            <h1 className="text-2xl font-bold text-gray-800">
+              e-Praja Portal
+            </h1>
+            <VoiceReaderButton
+              speakerId="role-selection-welcome"
+              text="Welcome to e-Praja Portal. Select your role to continue: Citizen, Government Official, or Administrator."
+              size="sm"
+            />
+          </div>
           <p className="text-gray-500 mt-1">Select your role to continue</p>
           <p className="text-xs text-gray-400 mt-2">Use ↑↓ or Enter to navigate • Click to select</p>
         </motion.div>

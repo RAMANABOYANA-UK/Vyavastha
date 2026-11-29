@@ -1,17 +1,25 @@
 import { useState } from 'react';
-import { Bell, Moon, Lock, Trash2, ChevronRight, ShieldCheck, Smartphone } from 'lucide-react';
+import { Bell, Moon, Lock, Trash2, ChevronRight, ShieldCheck, Smartphone, Mic, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import TealHeader from '../TealHeader';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
+import { useVoiceStore } from '../../store';
 
 export default function SettingsScreen({ onBack }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [notifComplaints, setNotifComplaints] = useState(true);
   const [notifUpdates, setNotifUpdates] = useState(true);
   const [notifCommunity, setNotifCommunity] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
-  const [showChangePwd, setShowChangePwd] = useState(false);
+  const { voiceGuideEnabled, setVoiceGuide, speechRate, setSpeechRate, speak, isSpeaking } = useVoiceStore();
+
+  const handleTestVoice = () => {
+    speak('Welcome to e-Praja. Voice input and audio readout are active and ready.', {
+      lang: i18n.language || 'en',
+      speakerId: 'test-voice',
+    });
+  };
   const [pwdForm, setPwdForm] = useState({ current: '', newPwd: '', confirm: '' });
   const [pwdLoading, setPwdLoading] = useState(false);
 
@@ -97,6 +105,30 @@ export default function SettingsScreen({ onBack }) {
             iconColor="text-purple-500"
             label={t('settings.communityActivity')}
             right={<Toggle value={notifCommunity} onChange={setNotifCommunity} />}
+          />
+        </Section>
+
+        {/* Voice & Accessibility */}
+        <Section title="Voice & Accessibility">
+          <Row
+            icon={Mic}
+            iconColor="text-teal-600"
+            label="Voice Assistance & Prompts"
+            right={<Toggle value={voiceGuideEnabled} onChange={setVoiceGuide} />}
+          />
+          <Row
+            icon={Volume2}
+            iconColor="text-indigo-600"
+            label="Test Audio Playback"
+            right={
+              <button
+                type="button"
+                onClick={handleTestVoice}
+                className="px-2.5 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 rounded-full text-xs font-semibold"
+              >
+                {isSpeaking ? 'Speaking...' : 'Play Test'}
+              </button>
+            }
           />
         </Section>
 
@@ -188,7 +220,7 @@ export default function SettingsScreen({ onBack }) {
 
         {/* App Version */}
         <div className="text-center text-xs text-gray-400 mt-4">
-          VYAVASTHA App v1.0.0 · Build 2026.03
+          e-Praja App v1.0.0 · Build 2026.03
         </div>
       </div>
     </div>

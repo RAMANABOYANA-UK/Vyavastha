@@ -21,7 +21,7 @@
     "about": "Tentang"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Sistem Manajemen Keluhan"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Apakah ada biaya untuk mengajukan keluhan?",
       "a6": "Tidak, semua layanan sepenuhnya gratis. Tidak ada biaya pendaftaran atau pemrosesan.",
       "q7": "Bagaimana cara memberikan umpan balik?",
-      "a7": "Gunakan formulir umpan balik di bagian Bantuan atau kirim email ke support@vyavastha.gov.in",
+      "a7": "Gunakan formulir umpan balik di bagian Bantuan atau kirim email ke support@epraja.gov.in",
       "q8": "Bagaimana cara mereset sandi saya?",
       "a8": "Klik 'Lupa Sandi' di layar login dan ikuti instruksi yang dikirim ke alamat email terdaftar Anda."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Informasi Kontak",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Senin-Jumat: 9-18",
       "response_time": "Waktu respons: 24 jam"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

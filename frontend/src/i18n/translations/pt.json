@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Vyavastha",
+    "appName": "e-Praja",
     "appSubtitle": "Portal de Reclamações dos Cidadãos",
     "welcome": "Bem-vindo",
     "loading": "Carregando",
@@ -22,7 +22,7 @@
     "activeCitizen": "Cidadão Ativo"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Portal de Governança Cidadã",
     "initializing": "Inicializando Sistema",
     "digitalIndia": "Iniciativa Índia Digital"
@@ -46,7 +46,7 @@
     "buildBetter": "Sua voz constrói melhor infraestrutura",
     "reportTrack": "Relatar. Rastrear. Transformar.",
     "aiPowered": "Plataforma de engajamento cívico alimentada por IA",
-    "vyavasthaPortal": "VYAVASTHA - Portal de Reclamações dos Cidadãos",
+    "vyavasthaPortal": "e-Praja - Portal de Reclamações dos Cidadãos",
     "posted": "Postado",
     "resolved": "Resolvido",
     "yourRank": "Sua Classificação",
@@ -69,7 +69,7 @@
     "waterServicesDesc": "Abordar problemas de abastecimento de água e saneamento"
   },
   "auth": {
-    "welcomeTitle": "Bem-vindo à VYAVASTHA",
+    "welcomeTitle": "Bem-vindo à e-Praja",
     "welcomeSubtitle": "Gestão de Reclamações de Cidadãos",
     "loginButton": "Fazer Login",
     "loginDesc": "Já tem uma conta? Faça login",
@@ -115,7 +115,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -156,7 +156,7 @@
     "about_app": "Sobre o App",
     "switch_role": "Mudar Papel",
     "logout": "Sair",
-    "welcome_vyavastha": "Bem-vindo ao VYAVASTHA",
+    "welcome_epraja": "Bem-vindo ao e-Praja",
     "login_to_track": "Faça login ou registre-se para rastrear suas reclamações e ganhar recompensas",
     "login_register": "Fazer Login / Registrar"
   },
@@ -284,7 +284,7 @@
       "q6": "Há uma taxa para registrar uma reclamação?",
       "a6": "Não, todos os serviços são completamente gratuitos. Nenhuma taxa de registro ou processamento.",
       "q7": "Como faço para fornecer feedback?",
-      "a7": "Use o formulário de feedback na seção Ajuda ou envie um email para support@vyavastha.gov.in",
+      "a7": "Use o formulário de feedback na seção Ajuda ou envie um email para support@epraja.gov.in",
       "q8": "Como faço para redefinir minha senha?",
       "a8": "Clique em 'Esqueci a senha' na tela de login e siga as instruções enviadas para seu email registrado."
     },
@@ -300,9 +300,9 @@
     },
     "contactInfo": "Informações de Contato",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Seg-Sex: 9h-18h",
       "response_time": "Tempo de resposta: 24 horas"
     }
@@ -350,3 +350,5 @@
     "suggestedATR": "Relatório Sugerido"
   }
 }
+
+

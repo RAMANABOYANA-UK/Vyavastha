@@ -6,6 +6,8 @@ import {
   Zap, Clock, ChevronRight, Award, Target
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
+import VoiceInputButton from '../voice/VoiceInputButton';
 
 const quizQuestions = [
   {
@@ -86,6 +88,31 @@ export default function QuizScreen({ onBack }) {
         setGameState('result');
       }
     }, 1500);
+  };
+
+  const handleVoiceAnswer = (transcript) => {
+    if (showResult) return;
+    const clean = transcript.toLowerCase().trim();
+    let selectedIdx = -1;
+
+    if (clean.includes('one') || clean.includes('1') || clean.includes('first') || clean.includes('option a') || clean.includes('ए')) {
+      selectedIdx = 0;
+    } else if (clean.includes('two') || clean.includes('2') || clean.includes('second') || clean.includes('option b') || clean.includes('बी')) {
+      selectedIdx = 1;
+    } else if (clean.includes('three') || clean.includes('3') || clean.includes('third') || clean.includes('option c') || clean.includes('सी')) {
+      selectedIdx = 2;
+    } else if (clean.includes('four') || clean.includes('4') || clean.includes('fourth') || clean.includes('option d') || clean.includes('डी')) {
+      selectedIdx = 3;
+    } else {
+      options.forEach((opt, idx) => {
+        if (clean.includes(opt.toLowerCase())) selectedIdx = idx;
+      });
+    }
+
+    if (selectedIdx !== -1) {
+      toast.success(`Voice selected: Option ${selectedIdx + 1}`);
+      handleAnswer(selectedIdx);
+    }
   };
 
   const restartQuiz = () => {
@@ -181,11 +208,26 @@ export default function QuizScreen({ onBack }) {
         </div>
       </div>
 
-      {/* Category tag */}
-      <div className="mb-4">
+      {/* Category tag & Voice Controls */}
+      <div className="mb-4 flex items-center justify-between">
         <span className="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-xs font-medium">
           {questionCategory}
         </span>
+        <div className="flex items-center gap-2">
+          <VoiceReaderButton
+            speakerId={`quiz-q-${question.id}`}
+            text={`${questionText}. Option 1: ${options[0]}. Option 2: ${options[1]}. Option 3: ${options[2]}. Option 4: ${options[3]}.`}
+            size="sm"
+            variant="pill"
+            label="Read Question"
+          />
+          <VoiceInputButton
+            fieldId="quiz-answer"
+            onTranscript={handleVoiceAnswer}
+            size="sm"
+            title="Speak your answer (e.g. Option 1)"
+          />
+        </div>
       </div>
 
       {/* Question */}

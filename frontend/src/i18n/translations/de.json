@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Vyavastha",
+    "appName": "e-Praja",
     "appSubtitle": "Bürger-Beschwerde-Portal",
     "welcome": "Willkommen",
     "loading": "Wird geladen",
@@ -22,7 +22,7 @@
     "activeCitizen": "Aktiver Bürger"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Bürger-Governance-Portal",
     "initializing": "System wird initialisiert",
     "digitalIndia": "Digital India Initiative"
@@ -46,7 +46,7 @@
     "buildBetter": "Ihre Stimme baut bessere Infrastruktur",
     "reportTrack": "Melden. Nachverfolgen. Ändern.",
     "aiPowered": "KI-gestützte Bürgerbeteiligungsplattform",
-    "vyavasthaPortal": "VYAVASTHA - Bürger-Beschwerde-Portal",
+    "vyavasthaPortal": "e-Praja - Bürger-Beschwerde-Portal",
     "posted": "Gepostet",
     "resolved": "Gelöst",
     "yourRank": "Ihr Rang",
@@ -69,7 +69,7 @@
     "waterServicesDesc": "Beheben Sie Wasserversorgung und Sanitärrobleme"
   },
   "auth": {
-    "welcomeTitle": "Willkommen bei VYAVASTHA",
+    "welcomeTitle": "Willkommen bei e-Praja",
     "welcomeSubtitle": "Bürgerbeschwerdeverwaltung",
     "loginButton": "Anmelden",
     "loginDesc": "Haben Sie bereits ein Konto? Melden Sie sich an",
@@ -115,7 +115,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -156,7 +156,7 @@
     "about_app": "Über die App",
     "switch_role": "Rolle wechseln",
     "logout": "Abmelden",
-    "welcome_vyavastha": "Willkommen bei VYAVASTHA",
+    "welcome_epraja": "Willkommen bei e-Praja",
     "login_to_track": "Melden Sie sich an oder registrieren Sie sich, um Ihre Beschwerden zu verfolgen und Belohnungen zu erhalten",
     "login_register": "Anmelden / Registrieren"
   },
@@ -198,7 +198,7 @@
     "help_email": "E-Mail",
     "liveChat": "Live-Chat",
     "helplineNumber": "1800-103-1234",
-    "helpEmail": "support@vyavastha.gov.in",
+    "helpEmail": "support@epraja.gov.in",
     "liveChatHours": "Mo–Sa, 9.00–18.00 Uhr",
     "liveChatOpening": "Live-Chat kommt bald!",
     "reportAppIssue": "App-Problem Melden",
@@ -364,3 +364,5 @@
     "suggestedATR": "Vorgeschlagener Bericht"
   }
 }
+
+

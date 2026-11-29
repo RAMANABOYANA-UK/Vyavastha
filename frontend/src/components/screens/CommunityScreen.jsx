@@ -7,6 +7,7 @@ import {
   MessageCircle, Share2, Flag, Eye, Zap
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 // Demo complaints with upvotes
 const demoComplaints = [
@@ -198,7 +199,14 @@ export default function CommunityScreen({ onBack }) {
 
       {/* Content */}
       <div className="p-4">
-        <h3 className="font-bold text-gray-800 line-clamp-1">{complaint.title}</h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-bold text-gray-800 line-clamp-1 flex-1">{complaint.title}</h3>
+          <VoiceReaderButton
+            speakerId={`comm-${complaint.id}`}
+            text={`${complaint.title}. ${complaint.description}. Location: ${complaint.location}. ${complaint.upvotes} upvotes.`}
+            size="sm"
+          />
+        </div>
         <p className="text-sm text-gray-500 mt-1 line-clamp-2">{complaint.description}</p>
         
         <div className="flex items-center gap-2 mt-3 text-xs text-gray-500">

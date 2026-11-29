@@ -46,7 +46,7 @@
     "buildBetter": "Your voice builds better infrastructure",
     "reportTrack": "Report. Track. Transform.",
     "aiPowered": "AI-powered civic engagement",
-    "vyavasthaPortal": "VYAVASTHA - Citizen Grievance Portal",
+    "vyavasthaPortal": "e-Praja - Citizen Grievance Portal",
     "posted": "Posted",
     "resolved": "Resolved",
     "yourRank": "Your Rank",
@@ -62,7 +62,7 @@
     "featuredInitiatives": "Featured Initiatives"
   },
   "auth": {
-    "welcomeTitle": "VYAVASTHA க்கு வாகழ்க",
+    "welcomeTitle": "e-Praja க்கு வாகழ்க",
     "welcomeSubtitle": "குடிமக்கள் புகார் மேலாண்மை",
     "loginButton": "உள் நுழைக",
     "loginDesc": "ஏற்கனவே கணக்கு உண்டா? உள் நுழைக",
@@ -108,7 +108,7 @@
     "confirm_password": "Confirm Password",
     "name": "Full Name",
     "loginTitle": "Welcome Back!",
-    "signupTitle": "Join Vyavastha",
+    "signupTitle": "Join e-Praja",
     "forgotPassword": "Forgot Password?",
     "rememberMe": "Remember Me",
     "noAccount": "Don't have an account?",
@@ -182,7 +182,7 @@
     "help_support": "Help & Support",
     "about_app": "About App",
     "switch_role": "Switch Role",
-    "welcome_vyavastha": "Welcome to VYAVASTHA",
+    "welcome_epraja": "Welcome to e-Praja",
     "login_to_track": "Login or register to track your complaints and earn rewards",
     "login_register": "Login / Register",
     "loggedOutSuccessfully": "வெற்றிகரமாக வெளியேறினர்",
@@ -281,7 +281,7 @@
       "q6": "ஒரு புகாரைப் பதிவு செய்ய ஏதேனும் கட்டணம் உள்ளதா?",
       "a6": "இல்லை, அனைத்துப் பணிகளும் முற்றிலும் இலவசம். பதிவுசெய்தல் அல்லது செயலாக்குதல் கட்டணம் இல்லை.",
       "q7": "நான் எவ்வாறு கருத்து அளிக்கலாம்?",
-      "a7": "உதவி பிரிவில் கருத்து படிவத்தைப் பயன்படுத்தவும் அல்லது support@vyavastha.gov.in க்கு ஈமெயல் அனுப்பவும்.",
+      "a7": "உதவி பிரிவில் கருத்து படிவத்தைப் பயன்படுத்தவும் அல்லது support@epraja.gov.in க்கு ஈமெயல் அனுப்பவும்.",
       "q8": "நான் என் கடவுச்சொல்லை எப்படி மீட்டமைப்பு செய்வேன்?",
       "a8": "லாகீன் திரையில் 'கடவுச்சொல்லை மறந்தேன்' என்பதைக் கிளிக் செய்து உங்கள் பதிவுசெய்த ইமெயல் முகவரிக்கு அனுப்பப்பட்ட வழிமுறைகளைப் பின்பற்றவும்."
     },
@@ -297,9 +297,9 @@
     },
     "contactInfo": "தொடர்பு தகவல்",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "திங்கட்-வெள்ளி: 9-18",
       "response_time": "பதிலளிப்பு நேரம்: 24 மணிநேரம்"
     }
@@ -347,3 +347,6 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+
+

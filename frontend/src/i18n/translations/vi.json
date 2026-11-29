@@ -21,7 +21,7 @@
     "about": "Về"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Hệ Thống Quản Lý Khiếu Nại"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Có phí gửi khiếu nại không?",
       "a6": "Không, tất cả dịch vụ hoàn toàn miễn phí. Không có phí đăng ký hoặc xử lý.",
       "q7": "Làm cách nào tôi có thể cung cấp phản hồi?",
-      "a7": "Sử dụng biểu mẫu phản hồi trong phần Trợ giúp hoặc gửi email đến support@vyavastha.gov.in",
+      "a7": "Sử dụng biểu mẫu phản hồi trong phần Trợ giúp hoặc gửi email đến support@epraja.gov.in",
       "q8": "Làm cách nào tôi có thể đặt lại mật khẩu của mình?",
       "a8": "Nhấp vào 'Quên mật khẩu' trên màn hình đăng nhập và làm theo hướng dẫn được gửi đến địa chỉ email đã đăng ký của bạn."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Thông tin Liên hệ",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Thứ Hai-Thứ Sáu: 9-18",
       "response_time": "Thời gian phản hồi: 24 giờ"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

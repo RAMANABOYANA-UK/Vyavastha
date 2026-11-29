@@ -52,7 +52,7 @@ export default function SplashScreen({ onComplete }) {
         transition={{ duration: 0.8 }}
         className="relative z-10 flex flex-col items-center justify-center gap-8 px-4"
       >
-        {/* Vyavastha Title */}
+        {/* e-Praja Title */}
         <motion.h1
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -62,7 +62,7 @@ export default function SplashScreen({ onComplete }) {
             textShadow: '0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(139, 92, 246, 0.2)',
           }}
         >
-          Vyavastha
+          e-Praja
         </motion.h1>
 
         {/* Subtitle */}

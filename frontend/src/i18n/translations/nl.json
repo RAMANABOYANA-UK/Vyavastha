@@ -21,7 +21,7 @@
     "about": "Over"
   },
   "splash": {
-    "title": "Vyavastha",
+    "title": "e-Praja",
     "subtitle": "Klachtenbeheer Systeem"
   },
   "home": {
@@ -186,7 +186,7 @@
       "q6": "Is er een vergoeding voor het indienen van een klacht?",
       "a6": "Nee, alle services zijn volledig gratis. Geen registratie- of verwerkingskosten.",
       "q7": "Hoe kan ik feedback geven?",
-      "a7": "Gebruik het feedbackformulier in het onderdeel Hulp of stuur een e-mail naar support@vyavastha.gov.in",
+      "a7": "Gebruik het feedbackformulier in het onderdeel Hulp of stuur een e-mail naar support@epraja.gov.in",
       "q8": "Hoe stel ik mijn wachtwoord opnieuw in?",
       "a8": "Klik op 'Wachtwoord vergeten' op het aanmeldingsscherm en volg de instructies in uw geregistreerde e-mail."
     },
@@ -202,9 +202,9 @@
     },
     "contactInfo": "Contactgegevens",
     "contactMethods": {
-      "email": "support@vyavastha.gov.in",
-      "phone": "+91-1800-VYAVASTHA",
-      "website": "www.vyavastha.gov.in",
+      "email": "support@epraja.gov.in",
+      "phone": "+91-1800-EPRAJA",
+      "website": "www.epraja.gov.in",
       "hours": "Ma-Vr: 9-18",
       "response_time": "Responstijd: 24 uur"
     }
@@ -252,3 +252,5 @@
     "suggestedATR": "Suggested Report"
   }
 }
+
+

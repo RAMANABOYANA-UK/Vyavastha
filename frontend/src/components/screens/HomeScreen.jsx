@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useUIStore, useAuthStore } from '../../store';
+import VoiceReaderButton from '../voice/VoiceReaderButton';
 
 export function HomeScreen_getBanners() {
   return [
@@ -21,9 +22,9 @@ export function HomeScreen_getBanners() {
     },
     {
       bg: 'bg-gradient-to-br from-blue-400 via-purple-400 to-indigo-500',
-      title: 'Vyavastha\nService',
+      title: 'e-Praja\nService',
       emoji: '🇮🇳',
-      sub: 'VYAVASTHA - Citizen Grievance Portal',
+      sub: 'e-Praja - Citizen Grievance Portal',
       textColor: 'text-white',
     },
   ];
@@ -155,14 +156,22 @@ export default function HomeScreen() {
                 {t('home.todayActions')}
               </div>
             </div>
-            {/* XP Badge */}
-            <motion.div 
-              className="bg-gradient-to-r from-purple-500 to-amber-500 px-4 py-2 rounded-xl text-white shadow-lg"
-              whileHover={{ scale: 1.05 }}
-            >
-              <p className="text-xs">{t('home.yourXP')}</p>
-              <p className="text-xl font-bold">{user?.points || 850}</p>
-            </motion.div>
+            {/* XP Badge & Voice Audio */}
+            <div className="flex items-center gap-3">
+              <VoiceReaderButton
+                speakerId="home-welcome-audio"
+                text={`${getGreeting()}, ${t('common.welcome')} ${isAuthenticated ? user?.name || t('common.citizen') : t('common.activeCitizen')}. ${t('home.todayActions')}. Your experience score is ${user?.points || 850} XP.`}
+                size="md"
+                label="Listen"
+              />
+              <motion.div 
+                className="bg-gradient-to-r from-purple-500 to-amber-500 px-4 py-2 rounded-xl text-white shadow-lg"
+                whileHover={{ scale: 1.05 }}
+              >
+                <p className="text-xs">{t('home.yourXP')}</p>
+                <p className="text-xl font-bold">{user?.points || 850}</p>
+              </motion.div>
+            </div>
           </div>
         </div>
 
