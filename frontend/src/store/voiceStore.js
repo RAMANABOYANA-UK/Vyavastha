@@ -72,7 +72,7 @@ export const useVoiceStore = create((set, get) => ({
     try {
       activeRecognitionInstance = createSpeechRecognition({
         lang,
-        continuous: false,
+        continuous: true,
         interimResults: true,
         onStart: () => {
           set({ isListening: true });
@@ -92,14 +92,12 @@ export const useVoiceStore = create((set, get) => ({
           console.warn('[VoiceStore] Recognition error:', err?.error || err);
           if (err?.error === 'not-allowed') {
             toast.error('Microphone access blocked. Click the lock/camera icon in your address bar to allow.', { id: 'mic-blocked' });
+            set({ isListening: false, activeFieldId: null });
           } else if (err?.error === 'no-speech') {
-            // No speech detected
+            // Keep listening, user might still be thinking
           } else if (err?.error === 'network') {
-            // Web Speech API uses cloud servers. If cloud recognition is blocked/offline in the browser,
-            // provide a helpful hint without breaking UI flow
-            toast('Google Speech server unavailable. Using direct audio input.', { icon: '🎙️', id: 'mic-network' });
+            toast('Reconnecting voice service...', { icon: '🎙️', id: 'mic-network', duration: 2000 });
           }
-          set({ isListening: false, activeFieldId: null });
         },
         onEnd: () => {
           set({ isListening: false, activeFieldId: null });

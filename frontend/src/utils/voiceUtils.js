@@ -58,6 +58,15 @@ export const requestMicrophonePermission = async () => {
   if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
     return { granted: true };
   }
+  // Check permission state first if supported to avoid unnecessarily interrupting audio hardware
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      const status = await navigator.permissions.query({ name: 'microphone' });
+      if (status.state === 'granted') {
+        return { granted: true };
+      }
+    } catch {}
+  }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     // Stop tracks immediately after permission check so audio stream isn't held open
@@ -221,7 +230,7 @@ export const speakText = (text, options = {}) => {
 // ── Speech Recognition (STT) Factory ──────────────────────────────────────────
 export const createSpeechRecognition = ({
   lang = 'en',
-  continuous = false,
+  continuous = true,
   interimResults = true,
   onResult,
   onError,
@@ -240,7 +249,9 @@ export const createSpeechRecognition = ({
 
   let hasEnded = false;
   let hasReceivedResult = false;
-  let fallbackAttempted = false;
+  let manualStop = false;
+  let restartCount = 0;
+  const MAX_RESTARTS = 3;
 
   recognition.onstart = () => {
     hasEnded = false;
@@ -275,18 +286,14 @@ export const createSpeechRecognition = ({
   recognition.onerror = (event) => {
     const errType = event.error;
     console.warn('[VoiceSTT] SpeechRecognition error:', errType, event);
-    
-    // If the browser failed due to regional locale network lookup (common in Chromium on localhost),
-    // immediately try falling back to en-US or standard locale
-    if (errType === 'network' && !fallbackAttempted && recognition.lang !== 'en-US') {
-      fallbackAttempted = true;
+
+    // If it's a transient no-speech or network blip and not manually stopped, do not immediately kill
+    if ((errType === 'no-speech' || errType === 'network') && !manualStop && restartCount < MAX_RESTARTS) {
+      restartCount++;
       try {
-        recognition.lang = 'en-US';
-        recognition.start();
-        return;
-      } catch (retryErr) {
-        console.warn('[VoiceSTT] Fallback retry failed:', retryErr);
-      }
+        recognition.stop();
+      } catch {}
+      return;
     }
 
     playAudioChime('stop');
@@ -294,11 +301,40 @@ export const createSpeechRecognition = ({
   };
 
   recognition.onend = () => {
+    // If browser auto-stopped prematurely without speech and user hasn't explicitly stopped,
+    // automatically restart the listener session so user has ample time to speak!
+    if (!manualStop && !hasReceivedResult && restartCount < MAX_RESTARTS) {
+      restartCount++;
+      try {
+        recognition.start();
+        return;
+      } catch (e) {
+        console.warn('[VoiceSTT] Auto-restart failed:', e);
+      }
+    }
+
     if (!hasEnded) {
       hasEnded = true;
       playAudioChime('stop');
       if (onEnd) onEnd({ hasReceivedResult });
     }
+  };
+
+  // Attach manual stop hook so recognition knows whether user asked to stop
+  const originalStop = recognition.stop.bind(recognition);
+  recognition.stop = () => {
+    manualStop = true;
+    try {
+      originalStop();
+    } catch {}
+  };
+
+  const originalAbort = recognition.abort.bind(recognition);
+  recognition.abort = () => {
+    manualStop = true;
+    try {
+      originalAbort();
+    } catch {}
   };
 
   return recognition;
