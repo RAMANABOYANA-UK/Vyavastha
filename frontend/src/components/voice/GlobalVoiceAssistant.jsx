@@ -56,17 +56,10 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
   const handleOpenAssistant = () => {
     setAssistantOpen(true);
     setFeedbackState('listening');
-    setAssistantMessage('Hello! How can I help you today? Speak a command like "File a complaint" or "Read screen".');
+    setAssistantMessage('Listening... speak a command like "File a complaint", "Track status", or "Read screen".');
 
-    // Speak initial greeting if speech synthesis is ready
-    speak('Hello! How can I help you today?', {
-      lang: i18n.language || 'en',
-      speakerId: 'assistant',
-      onEnd: () => {
-        // Start listening after greeting completes
-        startAssistantListening();
-      }
-    });
+    // Start listening directly on user interaction so microphone permission can prompt
+    startAssistantListening();
   };
 
   const handleCloseAssistant = () => {

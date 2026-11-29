@@ -199,7 +199,6 @@ function MainApp() {
               {renderScreen()}
             </div>
             <BottomNav />
-            <GlobalVoiceAssistant />
           </div>
         </PhoneShell>
       </div>
@@ -289,6 +288,11 @@ function MainApp() {
       
       {/* Real-time Notification Popups */}
       <NotificationPopup />
+      
+      {/* Global Multilingual Voice Assistant (available across all screens) */}
+      {!showSplash && appScreen !== 'publicRating' && (
+        <GlobalVoiceAssistant />
+      )}
       
       <AnimatePresence mode="wait">
         {renderApp()}

@@ -1,10 +1,12 @@
 import { create } from 'zustand';
+import toast from 'react-hot-toast';
 import { 
   speakText, 
   stopSpeaking as stopVoiceSpeaking, 
   createSpeechRecognition,
   isSpeechRecognitionSupported,
-  isSpeechSynthesisSupported 
+  isSpeechSynthesisSupported,
+  requestMicrophonePermission
 } from '../utils/voiceUtils';
 
 let activeRecognitionInstance = null;
@@ -42,13 +44,21 @@ export const useVoiceStore = create((set, get) => ({
   clearTranscript: () => set({ transcript: '', interimTranscript: '' }),
 
   // Start speech recognition for a specific field or the global assistant
-  startListening: ({ fieldId = 'global', lang = 'en', onTranscript, onFinal }) => {
+  startListening: async ({ fieldId = 'global', lang = 'en', onTranscript, onFinal }) => {
     const { isListening, stopListening } = get();
     if (isListening) {
       stopListening();
     }
 
     if (!isSpeechRecognitionSupported()) {
+      toast.error('Voice recognition is not supported in this browser. Please use Chrome or Edge.', { id: 'voice-unsupported' });
+      return false;
+    }
+
+    // Verify or request microphone permission
+    const perm = await requestMicrophonePermission();
+    if (!perm.granted) {
+      toast.error('Microphone permission was denied. Please allow microphone access in your browser address bar.', { id: 'voice-perm' });
       return false;
     }
 
@@ -79,7 +89,14 @@ export const useVoiceStore = create((set, get) => ({
           }
         },
         onError: (err) => {
-          console.warn('[VoiceStore] Recognition error:', err);
+          console.warn('[VoiceStore] Recognition error:', err?.error || err);
+          if (err?.error === 'not-allowed') {
+            toast.error('Microphone access blocked. Click the lock/camera icon in your address bar to allow.', { id: 'mic-blocked' });
+          } else if (err?.error === 'no-speech') {
+            // No speech detected is common, don't show intrusive error
+          } else if (err?.error === 'network') {
+            toast.error('Speech recognition service network error.', { id: 'mic-network' });
+          }
           set({ isListening: false, activeFieldId: null });
         },
         onEnd: () => {
@@ -94,6 +111,11 @@ export const useVoiceStore = create((set, get) => ({
       }
     } catch (err) {
       console.warn('[VoiceStore] Failed to start recognition:', err);
+      if (err?.name === 'NotAllowedError') {
+        toast.error('Microphone permission blocked. Please allow mic access in your browser settings.');
+      } else {
+        toast.error('Could not activate microphone. Please try again.');
+      }
       set({ isListening: false, activeFieldId: null });
     }
 

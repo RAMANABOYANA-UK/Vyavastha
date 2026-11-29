@@ -53,6 +53,22 @@ export const isSpeechRecognitionSupported = () => {
     Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
 };
 
+// Explicit microphone permission requester to guide users and trigger prompt
+export const requestMicrophonePermission = async () => {
+  if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+    return { granted: true };
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Stop tracks immediately after permission check so audio stream isn't held open
+    stream.getTracks().forEach(track => track.stop());
+    return { granted: true };
+  } catch (err) {
+    console.warn('[VoiceSTT] Microphone permission denied or unavailable:', err);
+    return { granted: false, error: err.name || 'PermissionDenied' };
+  }
+};
+
 export const isSpeechSynthesisSupported = () => {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 };
@@ -222,7 +238,10 @@ export const createSpeechRecognition = ({
   recognition.interimResults = interimResults;
   recognition.maxAlternatives = 1;
 
+  let hasEnded = false;
+
   recognition.onstart = () => {
+    hasEnded = false;
     playAudioChime('start');
     if (onStart) onStart();
   };
@@ -250,13 +269,19 @@ export const createSpeechRecognition = ({
   };
 
   recognition.onerror = (event) => {
+    // Only play audio chime and notify if not already handled
+    const errType = event.error;
+    console.warn('[VoiceSTT] SpeechRecognition error:', errType, event);
     playAudioChime('stop');
     if (onError) onError(event);
   };
 
   recognition.onend = () => {
-    playAudioChime('stop');
-    if (onEnd) onEnd();
+    if (!hasEnded) {
+      hasEnded = true;
+      playAudioChime('stop');
+      if (onEnd) onEnd();
+    }
   };
 
   return recognition;

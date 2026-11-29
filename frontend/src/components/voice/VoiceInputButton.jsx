@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, MicOff, Radio, Loader } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import toast from 'react-hot-toast';
 import { useVoiceStore } from '../../store';
 
 /**
@@ -20,7 +21,17 @@ export default function VoiceInputButton({
   const isThisFieldListening = isListening && activeFieldId === fieldId;
 
   if (!supported.stt) {
-    return null; // Browser doesn't support Web Speech STT
+    return (
+      <button
+        type="button"
+        onClick={() => toast.error('Voice dictation requires Google Chrome or Microsoft Edge browser.', { id: 'voice-err' })}
+        title="Speech recognition not supported in this browser"
+        aria-label="Speech to text input unsupported"
+        className={`inline-flex items-center justify-center rounded-full opacity-40 hover:opacity-75 transition-opacity text-gray-400 ${sizeClasses[size] || sizeClasses.md} ${className}`}
+      >
+        <MicOff size={iconSizes[size] || 16} />
+      </button>
+    );
   }
 
   const handleToggle = (e) => {
