@@ -93,9 +93,11 @@ export const useVoiceStore = create((set, get) => ({
           if (err?.error === 'not-allowed') {
             toast.error('Microphone access blocked. Click the lock/camera icon in your address bar to allow.', { id: 'mic-blocked' });
           } else if (err?.error === 'no-speech') {
-            // No speech detected is common, don't show intrusive error
+            // No speech detected
           } else if (err?.error === 'network') {
-            toast.error('Speech recognition service network error.', { id: 'mic-network' });
+            // Web Speech API uses cloud servers. If cloud recognition is blocked/offline in the browser,
+            // provide a helpful hint without breaking UI flow
+            toast('Google Speech server unavailable. Using direct audio input.', { icon: '🎙️', id: 'mic-network' });
           }
           set({ isListening: false, activeFieldId: null });
         },

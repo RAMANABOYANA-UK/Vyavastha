@@ -11,7 +11,7 @@
 
 // Mapping i18n language codes to BCP-47 speech recognition/synthesis tags
 export const LANGUAGE_SPEECH_MAP = {
-  en: 'en-IN',
+  en: 'en-US',
   hi: 'hi-IN',
   ta: 'ta-IN',
   te: 'te-IN',
@@ -44,7 +44,7 @@ export const LANGUAGE_SPEECH_MAP = {
 };
 
 export const getSpeechLanguage = (lang = 'en') => {
-  return LANGUAGE_SPEECH_MAP[lang] || 'en-IN';
+  return LANGUAGE_SPEECH_MAP[lang] || 'en-US';
 };
 
 // Check browser support
@@ -239,14 +239,18 @@ export const createSpeechRecognition = ({
   recognition.maxAlternatives = 1;
 
   let hasEnded = false;
+  let hasReceivedResult = false;
+  let fallbackAttempted = false;
 
   recognition.onstart = () => {
     hasEnded = false;
+    hasReceivedResult = false;
     playAudioChime('start');
     if (onStart) onStart();
   };
 
   recognition.onresult = (event) => {
+    hasReceivedResult = true;
     let finalTranscript = '';
     let interimTranscript = '';
 
@@ -269,9 +273,22 @@ export const createSpeechRecognition = ({
   };
 
   recognition.onerror = (event) => {
-    // Only play audio chime and notify if not already handled
     const errType = event.error;
     console.warn('[VoiceSTT] SpeechRecognition error:', errType, event);
+    
+    // If the browser failed due to regional locale network lookup (common in Chromium on localhost),
+    // immediately try falling back to en-US or standard locale
+    if (errType === 'network' && !fallbackAttempted && recognition.lang !== 'en-US') {
+      fallbackAttempted = true;
+      try {
+        recognition.lang = 'en-US';
+        recognition.start();
+        return;
+      } catch (retryErr) {
+        console.warn('[VoiceSTT] Fallback retry failed:', retryErr);
+      }
+    }
+
     playAudioChime('stop');
     if (onError) onError(event);
   };
@@ -280,7 +297,7 @@ export const createSpeechRecognition = ({
     if (!hasEnded) {
       hasEnded = true;
       playAudioChime('stop');
-      if (onEnd) onEnd();
+      if (onEnd) onEnd({ hasReceivedResult });
     }
   };
 
