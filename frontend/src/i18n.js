@@ -11,9 +11,14 @@ import hiLegacy from './i18n/translations/hi.json';
 import teLegacy from './i18n/translations/te.json';
 import taLegacy from './i18n/translations/ta.json';
 import knLegacy from './i18n/translations/kn.json';
+import mlLegacy from './i18n/translations/ml.json';
 import mrLegacy from './i18n/translations/mr.json';
 import bnLegacy from './i18n/translations/bn.json';
 import guLegacy from './i18n/translations/gu.json';
+import paLegacy from './i18n/translations/pa.json';
+import orLegacy from './i18n/translations/or.json';
+import urLegacy from './i18n/translations/ur.json';
+import asLegacy from './i18n/translations/as.json';
 
 const isObject = (value) => value && typeof value === 'object' && !Array.isArray(value);
 
@@ -36,18 +41,18 @@ const withNewKeys = (legacy, latest = {}) => deepMerge(legacy || {}, latest || {
 
 const resources = {
   te: { translation: withNewKeys(teLegacy, {}) },
-  'te-AP': { translation: withNewKeys(teLegacy, {}) },
-  'te-TG': { translation: withNewKeys(teLegacy, {}) },
-  'te-RS': { translation: withNewKeys(teLegacy, {}) },
-  'te-CA': { translation: withNewKeys(teLegacy, {}) },
-  'te-UA': { translation: withNewKeys(teLegacy, {}) },
-  en: { translation: withNewKeys(enLegacy, enNew) },
   hi: { translation: withNewKeys(hiLegacy, hiNew) },
+  en: { translation: withNewKeys(enLegacy, enNew) },
   ta: { translation: withNewKeys(taLegacy, taNew) },
   kn: { translation: withNewKeys(knLegacy, {}) },
+  ml: { translation: withNewKeys(mlLegacy, {}) },
   mr: { translation: withNewKeys(mrLegacy, {}) },
   bn: { translation: withNewKeys(bnLegacy, {}) },
-  gu: { translation: withNewKeys(guLegacy, {}) }
+  gu: { translation: withNewKeys(guLegacy, {}) },
+  pa: { translation: withNewKeys(paLegacy, {}) },
+  or: { translation: withNewKeys(orLegacy, {}) },
+  ur: { translation: withNewKeys(urLegacy, {}) },
+  as: { translation: withNewKeys(asLegacy, {}) }
 };
 
 i18n

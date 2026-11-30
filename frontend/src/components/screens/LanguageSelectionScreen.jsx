@@ -5,19 +5,19 @@ import { useMemo, useState, useEffect } from 'react';
 import VoiceInputButton from '../voice/VoiceInputButton';
 
 const LANGUAGE_OPTIONS = [
-  { code: 'te', name: 'Telugu (Standard)', native: 'తెలుగు (ప్రామాణికం)', flag: '🇮🇳', region: 'ఆంధ్రప్రదేశ్ & తెలంగాణ' },
-  { code: 'te-AP', name: 'Telugu (Andhra Pradesh)', native: 'తెలుగు (ఆంధ్రప్రదేశ్)', flag: '🇮🇳', region: 'ఆంధ్రప్రదేశ్' },
-  { code: 'te-TG', name: 'Telugu (Telangana)', native: 'తెలుగు (తెలంగాణ)', flag: '🇮🇳', region: 'తెలంగాణ' },
-  { code: 'te-RS', name: 'Telugu (Rayalaseema)', native: 'తెలుగు (రాయలసీమ)', flag: '🇮🇳', region: 'రాయలసీమ' },
-  { code: 'te-CA', name: 'Telugu (Coastal Andhra)', native: 'తెలుగు (కోస్తాంధ్ర)', flag: '🇮🇳', region: 'కోస్తా ఆంధ్ర' },
-  { code: 'te-UA', name: 'Telugu (Uttarandhra)', native: 'తెలుగు (ఉత్తరాంధ్ర)', flag: '🇮🇳', region: 'ఉత్తరాంధ్ర' },
-  { code: 'en', name: 'English', native: 'English', flag: '🇮🇳', region: 'National / Official' },
-  { code: 'hi', name: 'Hindi', native: 'हिंदी', flag: '🇮🇳', region: 'राष्ट्रीय' },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳', region: 'தமிழ்நாடு' },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', flag: '🇮🇳', region: 'ಕರ್ನಾಟಕ' },
-  { code: 'mr', name: 'Marathi', native: 'मराठी', flag: '🇮🇳', region: 'महाराष्ट्र' },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা', flag: '🇮🇳', region: 'পশ্চিমবঙ্গ' },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', flag: '🇮🇳', region: 'ગુજરાત' }
+  { code: 'te', name: 'Telugu', native: 'తెలుగు', flag: '🇮🇳' },
+  { code: 'hi', name: 'Hindi', native: 'हिंदी', flag: '🇮🇳' },
+  { code: 'en', name: 'English', native: 'English', flag: '🇮🇳' },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳' },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', flag: '🇮🇳' },
+  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', flag: '🇮🇳' },
+  { code: 'mr', name: 'Marathi', native: 'मराठी', flag: '🇮🇳' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', flag: '🇮🇳' },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', flag: '🇮🇳' },
+  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
+  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ', flag: '🇮🇳' },
+  { code: 'ur', name: 'Urdu', native: 'اردو', flag: '🇮🇳' },
+  { code: 'as', name: 'Assamese', native: 'অসমীয়া', flag: '🇮🇳' }
 ];
 
 const LanguageSelectionScreen = ({ onComplete }) => {
@@ -123,11 +123,6 @@ const LanguageSelectionScreen = ({ onComplete }) => {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-slate-900">{lang.native}</p>
                     <p className="truncate text-xs text-slate-500">{lang.name}</p>
-                    {lang.region && (
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded text-[11px] bg-teal-50 text-teal-700 font-medium border border-teal-100">
-                        {lang.region}
-                      </span>
-                    )}
                   </div>
                   <div className={`h-2.5 w-2.5 rounded-full ${isSelected ? 'bg-blue-600' : 'bg-slate-200'}`} />
                 </div>

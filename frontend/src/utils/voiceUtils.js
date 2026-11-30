@@ -12,22 +12,21 @@
 // Mapping i18n language codes to BCP-47 speech recognition/synthesis tags
 export const LANGUAGE_SPEECH_MAP = {
   te: 'te-IN',
-  'te-AP': 'te-IN',
-  'te-TG': 'te-IN',
-  'te-RS': 'te-IN',
-  'te-CA': 'te-IN',
-  'te-UA': 'te-IN',
-  en: 'en-US',
   hi: 'hi-IN',
+  en: 'en-IN',
   ta: 'ta-IN',
   kn: 'kn-IN',
+  ml: 'ml-IN',
   mr: 'mr-IN',
   bn: 'bn-IN',
   gu: 'gu-IN',
+  pa: 'pa-IN',
+  or: 'or-IN',
+  ur: 'ur-IN',
+  as: 'as-IN',
 };
 
 export const getSpeechLanguage = (lang = 'te') => {
-  if (lang && lang.startsWith('te')) return 'te-IN';
   return LANGUAGE_SPEECH_MAP[lang] || 'te-IN';
 };
 
@@ -567,36 +566,45 @@ export const parseVoiceCommand = (transcript = '') => {
     return { type: 'ACTION', action: 'READ_SCREEN', message: 'పేజీ వివరాలను చదివి వినిపిస్తున్నాము... (Reading screen content...)' };
   }
 
-  // 10. Switch Language / Select Telugu Variations
-  if (text.includes('telangana') || text.includes('తెలంగాణ')) {
-    return { type: 'SET_LANGUAGE', lang: 'te-TG', message: 'భాషను తెలంగాణ తెలుగుగా మార్చాము...' };
-  }
-  if (text.includes('andhra') || text.includes('ఆంధ్ర') || text.includes('ఆంధ్రప్రదేశ్')) {
-    return { type: 'SET_LANGUAGE', lang: 'te-AP', message: 'భాషను ఆంధ్రప్రదేశ్ తెలుగుగా మార్చాము...' };
-  }
-  if (text.includes('rayalaseema') || text.includes('రాయలసీమ')) {
-    return { type: 'SET_LANGUAGE', lang: 'te-RS', message: 'భాషను రాయలసీమ తెలుగుగా మార్చాము...' };
-  }
-  if (text.includes('coastal') || text.includes('కోస్తా') || text.includes('కోస్తాంధ్ర')) {
-    return { type: 'SET_LANGUAGE', lang: 'te-CA', message: 'భాషను కోస్తాంధ్ర తెలుగుగా మార్చాము...' };
-  }
-  if (text.includes('uttarandhra') || text.includes('ఉత్తరాంధ్ర')) {
-    return { type: 'SET_LANGUAGE', lang: 'te-UA', message: 'భాషను ఉత్తరాంధ్ర తెలుగుగా మార్చాము...' };
-  }
+  // 10. Switch Language (Indian Languages)
   if (text.includes('telugu') || text.includes('తేలుగూ') || text.includes('తెలుగు')) {
     return { type: 'SET_LANGUAGE', lang: 'te', message: 'భాషను తెలుగుగా ఎంపిక చేసాము...' };
   }
+  if (text.includes('hindi') || text.includes('హిందీ') || text.includes('हिंदी')) {
+    return { type: 'SET_LANGUAGE', lang: 'hi', message: 'Switching language to Hindi (हिंदी)...' };
+  }
+  if (text.includes('english') || text.includes('ఇంగ్లీష్') || text.includes('अंग्रेजी')) {
+    return { type: 'SET_LANGUAGE', lang: 'en', message: 'Switching language to English...' };
+  }
+  if (text.includes('tamil') || text.includes('తమిళం') || text.includes('தமிழ்')) {
+    return { type: 'SET_LANGUAGE', lang: 'ta', message: 'Switching language to Tamil (தமிழ்)...' };
+  }
   if (text.includes('kannada') || text.includes('కన్నడ') || text.includes('ಕನ್ನಡ')) {
-    return { type: 'SET_LANGUAGE', lang: 'kn', message: 'Switching language to Kannada...' };
+    return { type: 'SET_LANGUAGE', lang: 'kn', message: 'Switching language to Kannada (ಕನ್ನಡ)...' };
+  }
+  if (text.includes('malayalam') || text.includes('మలయాళం') || text.includes('മലയാളം')) {
+    return { type: 'SET_LANGUAGE', lang: 'ml', message: 'Switching language to Malayalam (മലയാളം)...' };
   }
   if (text.includes('marathi') || text.includes('మరాఠీ') || text.includes('मराठी')) {
-    return { type: 'SET_LANGUAGE', lang: 'mr', message: 'Switching language to Marathi...' };
+    return { type: 'SET_LANGUAGE', lang: 'mr', message: 'Switching language to Marathi (मराठी)...' };
   }
   if (text.includes('bengali') || text.includes('బెంగాలీ') || text.includes('বাংলা')) {
-    return { type: 'SET_LANGUAGE', lang: 'bn', message: 'Switching language to Bengali...' };
+    return { type: 'SET_LANGUAGE', lang: 'bn', message: 'Switching language to Bengali (বাংলা)...' };
   }
   if (text.includes('gujarati') || text.includes('గుజరాతీ') || text.includes('ગુજરાતી')) {
-    return { type: 'SET_LANGUAGE', lang: 'gu', message: 'Switching language to Gujarati...' };
+    return { type: 'SET_LANGUAGE', lang: 'gu', message: 'Switching language to Gujarati (ગુજરાતી)...' };
+  }
+  if (text.includes('punjabi') || text.includes('పంజాబీ') || text.includes('ਪੰਜਾਬੀ')) {
+    return { type: 'SET_LANGUAGE', lang: 'pa', message: 'Switching language to Punjabi (ਪੰਜਾਬੀ)...' };
+  }
+  if (text.includes('odia') || text.includes('ఒరియా') || text.includes('ଓଡ଼ିଆ')) {
+    return { type: 'SET_LANGUAGE', lang: 'or', message: 'Switching language to Odia (ଓଡ଼ିଆ)...' };
+  }
+  if (text.includes('urdu') || text.includes('ఉర్దూ') || text.includes('اردو')) {
+    return { type: 'SET_LANGUAGE', lang: 'ur', message: 'Switching language to Urdu (اردو)...' };
+  }
+  if (text.includes('assamese') || text.includes('అస్సామీ') || text.includes('অসমীয়া')) {
+    return { type: 'SET_LANGUAGE', lang: 'as', message: 'Switching language to Assamese (অসমীয়া)...' };
   }
 
   // 11. Role Selection (Citizen, Official, Admin)
