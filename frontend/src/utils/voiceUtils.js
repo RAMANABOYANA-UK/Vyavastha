@@ -11,40 +11,24 @@
 
 // Mapping i18n language codes to BCP-47 speech recognition/synthesis tags
 export const LANGUAGE_SPEECH_MAP = {
+  te: 'te-IN',
+  'te-AP': 'te-IN',
+  'te-TG': 'te-IN',
+  'te-RS': 'te-IN',
+  'te-CA': 'te-IN',
+  'te-UA': 'te-IN',
   en: 'en-US',
   hi: 'hi-IN',
   ta: 'ta-IN',
-  te: 'te-IN',
   kn: 'kn-IN',
   mr: 'mr-IN',
   bn: 'bn-IN',
   gu: 'gu-IN',
-  es: 'es-ES',
-  fr: 'fr-FR',
-  de: 'de-DE',
-  it: 'it-IT',
-  pt: 'pt-PT',
-  ru: 'ru-RU',
-  zh: 'zh-CN',
-  ja: 'ja-JP',
-  ko: 'ko-KR',
-  ar: 'ar-SA',
-  th: 'th-TH',
-  id: 'id-ID',
-  vi: 'vi-VN',
-  fil: 'fil-PH',
-  nl: 'nl-NL',
-  pl: 'pl-PL',
-  sv: 'sv-SE',
-  tr: 'tr-TR',
-  uk: 'uk-UA',
-  el: 'el-GR',
-  cs: 'cs-CZ',
-  he: 'he-IL',
 };
 
-export const getSpeechLanguage = (lang = 'en') => {
-  return LANGUAGE_SPEECH_MAP[lang] || 'en-US';
+export const getSpeechLanguage = (lang = 'te') => {
+  if (lang && lang.startsWith('te')) return 'te-IN';
+  return LANGUAGE_SPEECH_MAP[lang] || 'te-IN';
 };
 
 // Check browser support
@@ -460,7 +444,7 @@ export const createSpeechRecognition = (options = {}) => {
 
 // ── Multilingual Voice Intent Parser ─────────────────────────────────────────
 /**
- * Detects citizen intent from natural speech commands in English, Hindi, and regional keywords
+ * Detects citizen intent from natural speech commands in Telugu, English, Hindi, and regional keywords
  */
 export const parseVoiceCommand = (transcript = '') => {
   const text = transcript.toLowerCase().trim();
@@ -471,13 +455,14 @@ export const parseVoiceCommand = (transcript = '') => {
     text.includes('complaint') || 
     text.includes('report') || 
     text.includes('post') || 
+    text.includes('ఫిర్యాదు') || 
+    text.includes('సమస్య') ||
+    text.includes('అర్జీ') ||
+    text.includes('కంప్లైంట్') ||
     text.includes('शिकायत') || 
-    text.includes('समस्या') ||
-    text.includes('புகார்') ||
-    text.includes('ఫిర్యాదు') ||
     text.includes('file')
   ) {
-    return { type: 'NAVIGATE', screen: 'complaintForm', message: 'Opening complaint form...' };
+    return { type: 'NAVIGATE', screen: 'complaintForm', message: 'ఫిర్యాదు నమోదు ఫారమ్‌ను తెరుస్తున్నాము... (Opening complaint form...)' };
   }
 
   // 2. Track My Complaints
@@ -485,11 +470,13 @@ export const parseVoiceCommand = (transcript = '') => {
     text.includes('my complaint') || 
     text.includes('status') || 
     text.includes('track') || 
+    text.includes('స్థితి') || 
+    text.includes('నా ఫిర్యాదు') || 
+    text.includes('ట్రాక్') || 
     text.includes('मेरी शिकायत') || 
-    text.includes('स्थिति') ||
     text.includes('history')
   ) {
-    return { type: 'NAVIGATE', screen: 'complaints', message: 'Opening your complaints list...' };
+    return { type: 'NAVIGATE', screen: 'complaints', message: 'మీ ఫిర్యాదుల స్థితిని తెరుస్తున్నాము... (Opening complaints list...)' };
   }
 
   // 3. Rate Public Service
@@ -497,12 +484,13 @@ export const parseVoiceCommand = (transcript = '') => {
     text.includes('rate') || 
     text.includes('rating') || 
     text.includes('feedback') || 
-    text.includes('रेटिंग') || 
-    text.includes('समीक्षा') ||
+    text.includes('రేటింగ్') || 
+    text.includes('సేవ రేటింగ్') || 
+    text.includes('సమీక్ష') ||
     text.includes('toilet') ||
     text.includes('bus')
   ) {
-    return { type: 'NAVIGATE', screen: 'rateService', message: 'Opening public service rating...' };
+    return { type: 'NAVIGATE', screen: 'rateService', message: 'పౌర సేవల రేటింగ్ పేజీని తెరుస్తున్నాము... (Opening service rating...)' };
   }
 
   // 4. Community Hub
@@ -510,10 +498,13 @@ export const parseVoiceCommand = (transcript = '') => {
     text.includes('community') || 
     text.includes('feed') || 
     text.includes('upvote') || 
-    text.includes('समुदाय') ||
-    text.includes('चर्चा')
+    text.includes('కమ్యూనిటీ') || 
+    text.includes('సంఘం') || 
+    text.includes('చర్చ') ||
+    text.includes('సమూహం') ||
+    text.includes('समुदाय')
   ) {
-    return { type: 'NAVIGATE', screen: 'community', message: 'Opening community hub...' };
+    return { type: 'NAVIGATE', screen: 'community', message: 'కమ్యూనిటీ వేదికను తెరుస్తున్నాము... (Opening community hub...)' };
   }
 
   // 5. Civic Quiz
@@ -521,30 +512,34 @@ export const parseVoiceCommand = (transcript = '') => {
     text.includes('quiz') || 
     text.includes('earn xp') || 
     text.includes('points') || 
-    text.includes('प्रश्नोत्तरी') ||
-    text.includes('सवाल')
+    text.includes('క్విజ్') || 
+    text.includes('ప్రశ్నోత్తరాలు') ||
+    text.includes('పరీక్ష') ||
+    text.includes('xp')
   ) {
-    return { type: 'NAVIGATE', screen: 'quiz', message: 'Opening civic quiz...' };
+    return { type: 'NAVIGATE', screen: 'quiz', message: 'పౌర క్విజ్ ప్రారంభిస్తున్నాము... (Opening civic quiz...)' };
   }
 
   // 6. Notifications
   if (
     text.includes('notification') || 
     text.includes('alert') || 
-    text.includes('सूचना') || 
-    text.includes('अलर्ट')
+    text.includes('నోటిఫికేషన్') || 
+    text.includes('హెచ్చరికలు') ||
+    text.includes('సమాచారం')
   ) {
-    return { type: 'NAVIGATE', screen: 'notifications', message: 'Opening notifications...' };
+    return { type: 'NAVIGATE', screen: 'notifications', message: 'నోటిఫికేషన్లను తెరుస్తున్నాము... (Opening notifications...)' };
   }
 
   // 7. Home
   if (
     text.includes('home') || 
     text.includes('dashboard') || 
-    text.includes('मुख्य पृष्ठ') || 
-    text.includes('होम')
+    text.includes('హోమ్') || 
+    text.includes('ప్రధాన పేజీ') ||
+    text.includes('మొదటి పేజీ')
   ) {
-    return { type: 'NAVIGATE', screen: 'home', message: 'Taking you to home screen...' };
+    return { type: 'NAVIGATE', screen: 'home', message: 'ప్రధాన పేజీకి తీసుకెళ్తున్నాము... (Taking you to home screen...)' };
   }
 
   // 8. Emergency / SOS
@@ -552,84 +547,182 @@ export const parseVoiceCommand = (transcript = '') => {
     text.includes('emergency') || 
     text.includes('sos') || 
     text.includes('help me') || 
-    text.includes('आपातकाल') || 
-    text.includes('मदद')
+    text.includes('అత్యవసరం') || 
+    text.includes('సహాయం') ||
+    text.includes('ఆపద') ||
+    text.includes('కాపాడండి')
   ) {
-    return { type: 'ACTION', action: 'TRIGGER_SOS', message: 'Activating emergency help...' };
+    return { type: 'ACTION', action: 'TRIGGER_SOS', message: 'అత్యవసర సహాయాన్ని ప్రారంభిస్తున్నాము! (Activating emergency help...)' };
   }
 
   // 9. Read Current Screen Aloud
   if (
     text.includes('read') || 
     text.includes('speak') || 
-    text.includes('सुनो') || 
-    text.includes('पढ़ो') || 
-    text.includes('बोलकर सुनाओ')
+    text.includes('చదువు') || 
+    text.includes('వినిపించు') || 
+    text.includes('పేజీ చదువు') ||
+    text.includes('స్క్రీన్ చదువు')
   ) {
-    return { type: 'ACTION', action: 'READ_SCREEN', message: 'Reading screen content...' };
+    return { type: 'ACTION', action: 'READ_SCREEN', message: 'పేజీ వివరాలను చదివి వినిపిస్తున్నాము... (Reading screen content...)' };
   }
 
-  // 10. Switch Language / Select Language
-  if (text.includes('hindi') || text.includes('हिंदी')) {
-    return { type: 'SET_LANGUAGE', lang: 'hi', message: 'भाषा को हिंदी में बदल रहे हैं...' };
+  // 10. Switch Language / Select Telugu Variations
+  if (text.includes('telangana') || text.includes('తెలంగాణ')) {
+    return { type: 'SET_LANGUAGE', lang: 'te-TG', message: 'భాషను తెలంగాణ తెలుగుగా మార్చాము...' };
   }
-  if (text.includes('english') || text.includes('अंग्रेजी')) {
-    return { type: 'SET_LANGUAGE', lang: 'en', message: 'Switching language to English...' };
+  if (text.includes('andhra') || text.includes('ఆంధ్ర') || text.includes('ఆంధ్రప్రదేశ్')) {
+    return { type: 'SET_LANGUAGE', lang: 'te-AP', message: 'భాషను ఆంధ్రప్రదేశ్ తెలుగుగా మార్చాము...' };
   }
-  if (text.includes('tamil') || text.includes('तमिल') || text.includes('தமிழ்')) {
-    return { type: 'SET_LANGUAGE', lang: 'ta', message: 'Switching language to Tamil...' };
+  if (text.includes('rayalaseema') || text.includes('రాయలసీమ')) {
+    return { type: 'SET_LANGUAGE', lang: 'te-RS', message: 'భాషను రాయలసీమ తెలుగుగా మార్చాము...' };
   }
-  if (text.includes('telugu') || text.includes('तेलुगु') || text.includes('తెలుగు')) {
-    return { type: 'SET_LANGUAGE', lang: 'te', message: 'Switching language to Telugu...' };
+  if (text.includes('coastal') || text.includes('కోస్తా') || text.includes('కోస్తాంధ్ర')) {
+    return { type: 'SET_LANGUAGE', lang: 'te-CA', message: 'భాషను కోస్తాంధ్ర తెలుగుగా మార్చాము...' };
   }
-  if (text.includes('kannada') || text.includes('कन्नड़') || text.includes('ಕನ್ನಡ')) {
+  if (text.includes('uttarandhra') || text.includes('ఉత్తరాంధ్ర')) {
+    return { type: 'SET_LANGUAGE', lang: 'te-UA', message: 'భాషను ఉత్తరాంధ్ర తెలుగుగా మార్చాము...' };
+  }
+  if (text.includes('telugu') || text.includes('తేలుగూ') || text.includes('తెలుగు')) {
+    return { type: 'SET_LANGUAGE', lang: 'te', message: 'భాషను తెలుగుగా ఎంపిక చేసాము...' };
+  }
+  if (text.includes('kannada') || text.includes('కన్నడ') || text.includes('ಕನ್ನಡ')) {
     return { type: 'SET_LANGUAGE', lang: 'kn', message: 'Switching language to Kannada...' };
   }
-  if (text.includes('marathi') || text.includes('मराठी')) {
+  if (text.includes('marathi') || text.includes('మరాఠీ') || text.includes('मराठी')) {
     return { type: 'SET_LANGUAGE', lang: 'mr', message: 'Switching language to Marathi...' };
   }
-  if (text.includes('bengali') || text.includes('বাংলা') || text.includes('बंगाली')) {
+  if (text.includes('bengali') || text.includes('బెంగాలీ') || text.includes('বাংলা')) {
     return { type: 'SET_LANGUAGE', lang: 'bn', message: 'Switching language to Bengali...' };
   }
-  if (text.includes('gujarati') || text.includes('ગુજરાતી') || text.includes('गुजराती')) {
+  if (text.includes('gujarati') || text.includes('గుజరాతీ') || text.includes('ગુજરાતી')) {
     return { type: 'SET_LANGUAGE', lang: 'gu', message: 'Switching language to Gujarati...' };
   }
 
   // 11. Role Selection (Citizen, Official, Admin)
-  if (text.includes('citizen') || text.includes('नागरिक') || text.includes('report issue')) {
-    return { type: 'SELECT_ROLE', role: 'citizen', message: 'Selected Citizen role. Opening citizen portal...' };
+  if (
+    text.includes('citizen') || 
+    text.includes('పౌరుడు') || 
+    text.includes('ప్రజలు') ||
+    text.includes('సామాన్య పౌరుడు') ||
+    text.includes('నాగరికుడు') ||
+    text.includes('नागरिक')
+  ) {
+    return { type: 'SELECT_ROLE', role: 'citizen', message: 'పౌరుడి పోర్టల్‌ను ఎంపిక చేసాము. (Selected Citizen role)...' };
   }
-  if (text.includes('official') || text.includes('officer') || text.includes('अधिकारी') || text.includes('government')) {
-    return { type: 'SELECT_ROLE', role: 'official', message: 'Selected Government Official role. Opening official portal...' };
+  if (
+    text.includes('official') || 
+    text.includes('officer') || 
+    text.includes('అధికారి') || 
+    text.includes('ప్రభుత్వ అధికారి') ||
+    text.includes('ఆఫీసర్') ||
+    text.includes('अधिकारी')
+  ) {
+    return { type: 'SELECT_ROLE', role: 'official', message: 'ప్రభుత్వ అధికార పోర్టల్‌ను ఎంపిక చేసాము. (Selected Official role)...' };
   }
-  if (text.includes('admin') || text.includes('administrator') || text.includes('व्यवस्थापक')) {
-    return { type: 'SELECT_ROLE', role: 'admin', message: 'Selected Administrator role. Opening admin portal...' };
+  if (
+    text.includes('admin') || 
+    text.includes('administrator') || 
+    text.includes('నిర్వాహకుడు') ||
+    text.includes('అడ్మిన్') ||
+    text.includes('व्यवस्थापक')
+  ) {
+    return { type: 'SELECT_ROLE', role: 'admin', message: 'వ్యవస్థాపక పోర్టల్‌ను ఎంపిక చేసాము. (Selected Administrator role)...' };
   }
 
   // 12. Category Selection (Garbage, Road, Sewerage, etc.)
-  if (text.includes('garbage dump') || text.includes('trash') || text.includes('कचरा') || text.includes('कूड़ा')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'garbage_dump', message: 'Selecting Garbage Dump category...' };
+  if (
+    text.includes('garbage dump') || 
+    text.includes('trash') || 
+    text.includes('చెత్త') || 
+    text.includes('చెత్త కుప్ప') ||
+    text.includes('కచరా') ||
+    text.includes('డంప్') ||
+    text.includes('कचरा') ||
+    text.includes('कूड़ा')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'garbage_dump', message: 'చెత్త కుప్ప విభాగాన్ని ఎంపిక చేసాము... (Selected Garbage Dump)...' };
   }
-  if (text.includes('dirty spot') || text.includes('गंदगी') || text.includes('cleanliness')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'dirty_spot', message: 'Selecting Dirty Spot category...' };
+  if (
+    text.includes('dirty spot') || 
+    text.includes('గలీజు') || 
+    text.includes('అపరిశుభ్రం') || 
+    text.includes('మురికి ప్రదేశం') ||
+    text.includes('మురికి') ||
+    text.includes('गंदगी')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'dirty_spot', message: 'అపరిశుభ్ర ప్రాంతాన్ని ఎంపిక చేసాము... (Selected Dirty Spot)...' };
   }
-  if (text.includes('sweeping') || text.includes('झाड़ू') || text.includes('dust')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'sweeping_not_done', message: 'Selecting Sweeping Not Done category...' };
+  if (
+    text.includes('road') ||
+    text.includes('pothole') ||
+    text.includes('రోడ్డు') || 
+    text.includes('గుంతలు') ||
+    text.includes('రహదారి') ||
+    text.includes('పాడైన రోడ్డు')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'dirty_spot', message: 'రోడ్డు గుంతల సమస్యను ఎంపిక చేసాము... (Selected Damaged Road)...' };
   }
-  if (text.includes('burning') || text.includes('smoke') || text.includes('जलाना')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'burning_garbage', message: 'Selecting Burning Garbage category...' };
+  if (
+    text.includes('sweeping') || 
+    text.includes('ఊడ్చడం') || 
+    text.includes('చీపురు') || 
+    text.includes('దుమ్ము') ||
+    text.includes('झाड़ू')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'sweeping_not_done', message: 'ఊడ్చని ప్రాంతాన్ని ఎంపిక చేసాము... (Selected Sweeping Not Done)...' };
   }
-  if (text.includes('sewer') || text.includes('drain') || text.includes('नाला') || text.includes('सीवर')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'sewerage_overflow', message: 'Selecting Sewerage Overflow category...' };
+  if (
+    text.includes('burning') || 
+    text.includes('smoke') || 
+    text.includes('కాలిన చెత్త') || 
+    text.includes('పొగ') ||
+    text.includes('మంటలు') ||
+    text.includes('जलाना')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'burning_garbage', message: 'చెత్త తగలబెట్టే సమస్యను ఎంపిక చేసాము... (Selected Burning Garbage)...' };
   }
-  if (text.includes('stagnant water') || text.includes('water log') || text.includes('जलभराव')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'stagnant_water', message: 'Selecting Stagnant Water category...' };
+  if (
+    text.includes('sewer') || 
+    text.includes('drain') || 
+    text.includes('డ్రైనేజీ') || 
+    text.includes('కాలువ') ||
+    text.includes('మురుగునీరు') ||
+    text.includes('మురుగు కాలువ') ||
+    text.includes('సీవర్') ||
+    text.includes('सीवर')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'sewerage_overflow', message: 'మురుగు కాలువ పొంగుతున్న సమస్యను ఎంపిక చేసాము... (Selected Sewerage Overflow)...' };
   }
-  if (text.includes('toilet') || text.includes('open defecation') || text.includes('शौचालय')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'open_defecation', message: 'Selecting Open Defecation category...' };
+  if (
+    text.includes('stagnant water') || 
+    text.includes('water log') || 
+    text.includes('నిలిచిన నీరు') || 
+    text.includes('నీరు నిల్వ') ||
+    text.includes('నీరు') ||
+    text.includes('जलभराव')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'stagnant_water', message: 'నిలిచిన నీటి సమస్యను ఎంపిక చేసాము... (Selected Stagnant Water)...' };
   }
-  if (text.includes('animal') || text.includes('stray dog') || text.includes('आवारा पशु')) {
-    return { type: 'SELECT_CATEGORY', categoryId: 'stray_animals', message: 'Selecting Stray Animals category...' };
+  if (
+    text.includes('toilet') || 
+    text.includes('open defecation') || 
+    text.includes('మరుగుదొడ్డి') || 
+    text.includes('టాయిలెట్') ||
+    text.includes('బహిరంగ మలవిసర్జన') ||
+    text.includes('शौचालय')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'open_defecation', message: 'బహిరంగ మలవిసర్జన / టాయిలెట్ సమస్యను ఎంపిక చేసాము... (Selected Toilet issue)...' };
+  }
+  if (
+    text.includes('animal') || 
+    text.includes('stray dog') || 
+    text.includes('కుక్కలు') || 
+    text.includes('వీధి కుక్కలు') ||
+    text.includes('జంతువులు') ||
+    text.includes('आवारा पशु')
+  ) {
+    return { type: 'SELECT_CATEGORY', categoryId: 'stray_animals', message: 'వీధి కుక్కల సమస్యను ఎంపిక చేసాము... (Selected Stray Animals)...' };
   }
 
   // 13. General Option 1/2/3/4 selection (for Quizzes, Prompts, Multiple Choice)

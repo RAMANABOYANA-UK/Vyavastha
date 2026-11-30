@@ -30,13 +30,36 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
   const [assistantMessage, setAssistantMessage] = useState('');
   const [feedbackState, setFeedbackState] = useState('idle'); // 'idle' | 'listening' | 'processing' | 'answering'
   const isAssistantListening = isListening && activeFieldId === 'assistant';
+  const isTelugu = i18n.language?.startsWith('te');
 
   // Screen summaries for the "Read Screen" feature
   const getScreenSummary = (screen) => {
+    if (isTelugu) {
+      switch (screen) {
+        case 'home':
+          return 'ఇ-ప్రజా పౌర ఫిర్యాదుల పోర్టల్‌కు స్వాగతం. ఇక్కడ మీరు ఫిర్యాదులను నమోదు చేయవచ్చు, మీ నివేదికలను ట్రాక్ చేయవచ్చు మరియు ప్రజా సేవలను రేట్ చేయవచ్చు.';
+        case 'complaintForm':
+        case 'form':
+          return 'మీరు ఫిర్యాదు నమోదు పేజీలో ఉన్నారు. మీరు సమస్య ఫోటోను అప్‌లోడ్ చేయవచ్చు మరియు వివరాలను నమోదు చేయవచ్చు.';
+        case 'complaints':
+          return 'ఇది మీ ఫిర్యాదుల ట్రాకింగ్ పేజీ. మీ సమస్యల పరిష్కార స్థితిని ఇక్కడ ప్రత్యక్షంగా తనిఖీ చేయవచ్చు.';
+        case 'rateService':
+          return 'మీరు ప్రజా సేవల రేటింగ్ పేజీలో ఉన్నారు. మీ పరిసరాల్లోని పారిశుధ్యం, బస్ స్టాప్‌లు, పార్కులు మరియు రోడ్లను రేట్ చేయండి.';
+        case 'community':
+          return 'కమ్యూనిటీ చర్చా వేదికకు స్వాగతం. స్థానిక సమస్యలను చర్చించండి మరియు మద్దతు తెలపండి.';
+        case 'quiz':
+          return 'పౌర హక్కుల క్విజ్ కు స్వాగతం. మీ అవగాహనను పరీక్షించుకుని పాయింట్లు పొందండి.';
+        case 'notifications':
+          return 'ఇక్కడ మీ తాజా అప్‌డేట్‌లు మరియు శాఖల చర్యల నివేదికలు ఉన్నాయి.';
+        default:
+          return 'మీరు ఇ-ప్రజా ఏఐ పౌర పాలన సహాయకాన్ని ఉపయోగిస్తున్నారు.';
+      }
+    }
     switch (screen) {
       case 'home':
         return 'Welcome to e-Praja Citizen Grievance Portal. Here you can file complaints, track your reports, rate public services, and participate in community discussions.';
       case 'complaintForm':
+      case 'form':
         return 'You are on the Complaint Registration page. You can upload photo evidence, let our AI verify the problem, and provide issue details.';
       case 'complaints':
         return 'This is your complaints tracking page. You can review your filed complaints, view assigned departments, and track resolution timelines.';
@@ -57,7 +80,10 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
   const handleOpenAssistant = () => {
     setAssistantOpen(true);
     setFeedbackState('listening');
-    setAssistantMessage('Listening... speak a command like "File a complaint", "Track status", or "Read screen".');
+    const welcomeMsg = isTelugu 
+      ? 'వినడానికి సిద్ధంగా ఉంది... "ఫిర్యాదు", "స్థితి చూడండి", లేదా "ఈ పేజీని చదవండి" అని మాట్లాడండి.'
+      : 'Listening... speak a command like "File a complaint", "Track status", or "Read screen".';
+    setAssistantMessage(welcomeMsg);
 
     // Start listening directly on user interaction so microphone permission can prompt
     startAssistantListening();
@@ -92,7 +118,9 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
     const intent = parseVoiceCommand(spokenText);
 
     if (!intent || intent.type === 'UNKNOWN') {
-      const fallbackMsg = `I heard: "${spokenText}". Try saying "File a complaint", "Track complaints", "Rate service", or "Read screen".`;
+      const fallbackMsg = isTelugu
+        ? `నేను విన్నది: "${spokenText}". దయచేసి "ఫిర్యాదు", "చెత్త", "స్థితి", లేదా "చదువు" అని చెప్పండి.`
+        : `I heard: "${spokenText}". Try saying "File a complaint", "Track complaints", "Rate service", or "Read screen".`;
       setAssistantMessage(fallbackMsg);
       setFeedbackState('answering');
       speak(fallbackMsg, { lang: i18n.language || 'en', speakerId: 'assistant' });
@@ -113,8 +141,9 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
         }
       });
     } else if (intent.type === 'ACTION' && intent.action === 'TRIGGER_SOS') {
-      setAssistantMessage('Activating emergency SOS service!');
-      speak('Activating emergency SOS service!', {
+      const sosMsg = isTelugu ? 'అత్యవసర SOS సేవను ప్రారంభిస్తున్నాము!' : 'Activating emergency SOS service!';
+      setAssistantMessage(sosMsg);
+      speak(sosMsg, {
         lang: i18n.language || 'en',
         speakerId: 'assistant',
         onEnd: () => {
@@ -180,19 +209,34 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
     }
   };
 
-  const quickCommands = [
-    { label: '📝 File Complaint', command: 'File a complaint' },
-    { label: '🔍 Track Status', command: 'Track my complaints' },
-    { label: '⭐ Rate Service', command: 'Rate a service' },
-    { label: '🗑️ Garbage Dump', command: 'Garbage Dump' },
-    { label: '🇮🇳 Hindi', command: 'Hindi' },
-    { label: '🇺🇸 English', command: 'English' },
-    { label: '👤 Citizen', command: 'Citizen' },
-    { label: '🏛️ Official', command: 'Official' },
-    { label: '1️⃣ Option 1', command: 'Option 1' },
-    { label: '🔊 Read Screen', command: 'Read this page' },
-    { label: '🚨 Emergency SOS', command: 'Emergency' },
-  ];
+  const quickCommands = isTelugu
+    ? [
+        { label: '📝 ఫిర్యాదు నమోదు', command: 'ఫిర్యాదు' },
+        { label: '🗑️ చెత్త కుప్ప', command: 'చెత్త కుప్ప' },
+        { label: '🚦 రోడ్డు గుంతలు', command: 'రోడ్డు గుంతలు' },
+        { label: '💧 డ్రైనేజీ సమస్య', command: 'డ్రైనేజీ' },
+        { label: '🔍 స్థితి చూడండి', command: 'ఫిర్యాదుల స్థితి' },
+        { label: '⭐ సేవ రేటింగ్', command: 'సేవను రేట్ చేయండి' },
+        { label: '👤 పౌరుడు', command: 'పౌరుడు' },
+        { label: '🏛️ అధికారి', command: 'అధికారి' },
+        { label: '1️⃣ ఎంపిక 1', command: 'ఎంపిక 1' },
+        { label: '🔊 స్క్రీన్ చదువు', command: 'ఈ పేజీని చదవండి' },
+        { label: '🚨 అత్యవసరం (SOS)', command: 'అత్యవసరం' },
+      ]
+    : [
+        { label: '📝 File Complaint', command: 'File a complaint' },
+        { label: '🔍 Track Status', command: 'Track my complaints' },
+        { label: '⭐ Rate Service', command: 'Rate a service' },
+        { label: '🗑️ Garbage Dump', command: 'Garbage Dump' },
+        { label: '🗣️ తెలుగు', command: 'తెలుగు' },
+        { label: '🇮🇳 Hindi', command: 'Hindi' },
+        { label: '🇺🇸 English', command: 'English' },
+        { label: '👤 Citizen', command: 'Citizen' },
+        { label: '🏛️ Official', command: 'Official' },
+        { label: '1️⃣ Option 1', command: 'Option 1' },
+        { label: '🔊 Read Screen', command: 'Read this page' },
+        { label: '🚨 Emergency SOS', command: 'Emergency' },
+      ];
 
   return (
     <>

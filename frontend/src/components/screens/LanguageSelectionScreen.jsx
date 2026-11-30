@@ -5,37 +5,25 @@ import { useMemo, useState, useEffect } from 'react';
 import VoiceInputButton from '../voice/VoiceInputButton';
 
 const LANGUAGE_OPTIONS = [
-  { code: 'en', name: 'English', native: 'English', flag: '🇺🇸' },
-  { code: 'hi', name: 'Hindi', native: 'हिंदी', flag: '🇮🇳' },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳' },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', flag: '🇮🇳' },
-  { code: 'mr', name: 'Marathi', native: 'मराठी', flag: '🇮🇳' },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা', flag: '🇮🇳' },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', flag: '🇮🇳' },
-  { code: 'es', name: 'Spanish', native: 'Español', flag: '🇪🇸' },
-  { code: 'fr', name: 'French', native: 'Français', flag: '🇫🇷' },
-  { code: 'de', name: 'German', native: 'Deutsch', flag: '🇩🇪' },
-  { code: 'it', name: 'Italian', native: 'Italiano', flag: '🇮🇹' },
-  { code: 'pt', name: 'Portuguese', native: 'Português', flag: '🇵🇹' },
-  { code: 'ru', name: 'Russian', native: 'Русский', flag: '🇷🇺' },
-  { code: 'pl', name: 'Polish', native: 'Polski', flag: '🇵🇱' },
-  { code: 'nl', name: 'Dutch', native: 'Nederlands', flag: '🇳🇱' },
-  { code: 'sv', name: 'Swedish', native: 'Svenska', flag: '🇸🇪' },
-  { code: 'tr', name: 'Turkish', native: 'Türkçe', flag: '🇹🇷' },
-  { code: 'zh', name: 'Chinese', native: '中文', flag: '🇨🇳' },
-  { code: 'ja', name: 'Japanese', native: '日本語', flag: '🇯🇵' },
-  { code: 'ko', name: 'Korean', native: '한국어', flag: '🇰🇷' },
-  { code: 'ar', name: 'Arabic', native: 'العربية', flag: '🇸🇦' },
-  { code: 'th', name: 'Thai', native: 'ไทย', flag: '🇹🇭' },
-  { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia', flag: '🇮🇩' },
-  { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt', flag: '🇻🇳' },
-  { code: 'fil', name: 'Filipino', native: 'Tagalog', flag: '🇵🇭' }
+  { code: 'te', name: 'Telugu (Standard)', native: 'తెలుగు (ప్రామాణికం)', flag: '🇮🇳', region: 'ఆంధ్రప్రదేశ్ & తెలంగాణ' },
+  { code: 'te-AP', name: 'Telugu (Andhra Pradesh)', native: 'తెలుగు (ఆంధ్రప్రదేశ్)', flag: '🇮🇳', region: 'ఆంధ్రప్రదేశ్' },
+  { code: 'te-TG', name: 'Telugu (Telangana)', native: 'తెలుగు (తెలంగాణ)', flag: '🇮🇳', region: 'తెలంగాణ' },
+  { code: 'te-RS', name: 'Telugu (Rayalaseema)', native: 'తెలుగు (రాయలసీమ)', flag: '🇮🇳', region: 'రాయలసీమ' },
+  { code: 'te-CA', name: 'Telugu (Coastal Andhra)', native: 'తెలుగు (కోస్తాంధ్ర)', flag: '🇮🇳', region: 'కోస్తా ఆంధ్ర' },
+  { code: 'te-UA', name: 'Telugu (Uttarandhra)', native: 'తెలుగు (ఉత్తరాంధ్ర)', flag: '🇮🇳', region: 'ఉత్తరాంధ్ర' },
+  { code: 'en', name: 'English', native: 'English', flag: '🇮🇳', region: 'National / Official' },
+  { code: 'hi', name: 'Hindi', native: 'हिंदी', flag: '🇮🇳', region: 'राष्ट्रीय' },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳', region: 'தமிழ்நாடு' },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', flag: '🇮🇳', region: 'ಕರ್ನಾಟಕ' },
+  { code: 'mr', name: 'Marathi', native: 'मराठी', flag: '🇮🇳', region: 'महाराष्ट्र' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', flag: '🇮🇳', region: 'পশ্চিমবঙ্গ' },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', flag: '🇮🇳', region: 'ગુજરાત' }
 ];
 
 const LanguageSelectionScreen = ({ onComplete }) => {
   const { i18n, t } = useTranslation();
   const [query, setQuery] = useState('');
-  const [selectedLang, setSelectedLang] = useState(localStorage.getItem('userLanguage') || i18n.resolvedLanguage || 'en');
+  const [selectedLang, setSelectedLang] = useState(localStorage.getItem('userLanguage') || 'te');
 
   const filteredLanguages = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -135,6 +123,11 @@ const LanguageSelectionScreen = ({ onComplete }) => {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-slate-900">{lang.native}</p>
                     <p className="truncate text-xs text-slate-500">{lang.name}</p>
+                    {lang.region && (
+                      <span className="inline-block mt-1 px-2 py-0.5 rounded text-[11px] bg-teal-50 text-teal-700 font-medium border border-teal-100">
+                        {lang.region}
+                      </span>
+                    )}
                   </div>
                   <div className={`h-2.5 w-2.5 rounded-full ${isSelected ? 'bg-blue-600' : 'bg-slate-200'}`} />
                 </div>
