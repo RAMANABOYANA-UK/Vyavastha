@@ -16,7 +16,7 @@ export default function VoiceInputButton({
   title = 'Click to speak',
 }) {
   const { i18n } = useTranslation();
-  const { isListening, activeFieldId, startListening, stopListening, supported } = useVoiceStore();
+  const { isListening, activeFieldId, startListening, stopListening, supported, audioLevel } = useVoiceStore();
 
   const isThisFieldListening = isListening && activeFieldId === fieldId;
 

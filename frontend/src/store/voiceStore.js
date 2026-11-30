@@ -19,6 +19,7 @@ export const useVoiceStore = create((set, get) => ({
   activeSpeakerId: null,
   transcript: '',
   interimTranscript: '',
+  audioLevel: 0,
   voiceGuideEnabled: typeof window !== 'undefined' 
     ? localStorage.getItem('epraja_voice_guide') !== 'false' 
     : true,
@@ -66,7 +67,8 @@ export const useVoiceStore = create((set, get) => ({
       isListening: true, 
       activeFieldId: fieldId, 
       transcript: '', 
-      interimTranscript: '' 
+      interimTranscript: '',
+      audioLevel: 0,
     });
 
     try {
@@ -76,6 +78,9 @@ export const useVoiceStore = create((set, get) => ({
         interimResults: true,
         onStart: () => {
           set({ isListening: true });
+        },
+        onVolume: (level) => {
+          set({ audioLevel: level });
         },
         onResult: ({ final, interim }) => {
           if (interim) {
@@ -92,21 +97,21 @@ export const useVoiceStore = create((set, get) => ({
           console.warn('[VoiceStore] Recognition error:', err?.error || err);
           if (err?.error === 'not-allowed') {
             toast.error('Microphone access blocked. Click the lock/camera icon in your address bar to allow.', { id: 'mic-blocked' });
-            set({ isListening: false, activeFieldId: null });
+            set({ isListening: false, activeFieldId: null, audioLevel: 0 });
           } else if (err?.error === 'no-speech') {
             // Keep listening, user might still be thinking
           } else if (err?.error === 'network') {
-            toast('Reconnecting voice service...', { icon: '🎙️', id: 'mic-network', duration: 2000 });
+            toast('Listening in continuous mode...', { icon: '🎙️', id: 'mic-network', duration: 2500 });
           }
         },
         onEnd: () => {
-          set({ isListening: false, activeFieldId: null });
+          set({ isListening: false, activeFieldId: null, audioLevel: 0 });
           activeRecognitionInstance = null;
         },
       });
 
       if (activeRecognitionInstance) {
-        activeRecognitionInstance.start();
+        await activeRecognitionInstance.start();
         return true;
       }
     } catch (err) {
@@ -116,7 +121,7 @@ export const useVoiceStore = create((set, get) => ({
       } else {
         toast.error('Could not activate microphone. Please try again.');
       }
-      set({ isListening: false, activeFieldId: null });
+      set({ isListening: false, activeFieldId: null, audioLevel: 0 });
     }
 
     return false;
@@ -130,7 +135,7 @@ export const useVoiceStore = create((set, get) => ({
       } catch {}
       activeRecognitionInstance = null;
     }
-    set({ isListening: false, activeFieldId: null });
+    set({ isListening: false, activeFieldId: null, audioLevel: 0 });
   },
 
   // Speak text aloud

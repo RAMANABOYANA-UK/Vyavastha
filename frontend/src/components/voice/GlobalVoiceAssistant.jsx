@@ -23,7 +23,8 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
     stopSpeaking,
     isAssistantOpen,
     setAssistantOpen,
-    supported
+    supported,
+    audioLevel
   } = useVoiceStore();
 
   const [assistantMessage, setAssistantMessage] = useState('');
@@ -74,6 +75,11 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
     startListening({
       fieldId: 'assistant',
       lang: i18n.language || 'en',
+      onTranscript: (spokenText) => {
+        if (spokenText) {
+          setAssistantMessage(`Hearing: "${spokenText}"`);
+        }
+      },
       onFinal: (finalText) => {
         handleProcessCommand(finalText);
       }
@@ -175,11 +181,17 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
   };
 
   const quickCommands = [
-    { label: 'File Complaint', command: 'File a complaint' },
-    { label: 'Track Status', command: 'Track my complaints' },
-    { label: 'Rate Public Service', command: 'Rate a service' },
-    { label: 'Read Screen Aloud', command: 'Read this page' },
-    { label: 'Emergency SOS', command: 'Emergency' },
+    { label: '📝 File Complaint', command: 'File a complaint' },
+    { label: '🔍 Track Status', command: 'Track my complaints' },
+    { label: '⭐ Rate Service', command: 'Rate a service' },
+    { label: '🗑️ Garbage Dump', command: 'Garbage Dump' },
+    { label: '🇮🇳 Hindi', command: 'Hindi' },
+    { label: '🇺🇸 English', command: 'English' },
+    { label: '👤 Citizen', command: 'Citizen' },
+    { label: '🏛️ Official', command: 'Official' },
+    { label: '1️⃣ Option 1', command: 'Option 1' },
+    { label: '🔊 Read Screen', command: 'Read this page' },
+    { label: '🚨 Emergency SOS', command: 'Emergency' },
   ];
 
   return (
@@ -275,7 +287,7 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
                   </button>
                 </div>
 
-                {/* State Label */}
+                {/* State Label & Live Equalizer */}
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mt-2">
                   {isAssistantListening
                     ? 'Listening... speak now'
@@ -283,6 +295,23 @@ export default function GlobalVoiceAssistant({ onTriggerSOS }) {
                     ? 'Assistant Speaking...'
                     : 'Tap mic to speak'}
                 </p>
+
+                {/* Real-time soundwave VU meter bars */}
+                {isAssistantListening && (
+                  <div className="flex items-center gap-1 mt-2.5 h-6">
+                    {[0.4, 0.8, 1.2, 0.9, 0.5, 0.7, 1.1, 0.6].map((multiplier, idx) => {
+                      const barHeight = Math.max(5, Math.min(26, 5 + (audioLevel || 8) * multiplier * 0.28));
+                      return (
+                        <motion.span
+                          key={idx}
+                          animate={{ height: `${barHeight}px` }}
+                          transition={{ duration: 0.1 }}
+                          className="w-1 rounded-full bg-gradient-to-t from-teal-500 to-indigo-600"
+                        />
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Spoken Transcript Preview */}
                 {(transcript || interimTranscript) && (

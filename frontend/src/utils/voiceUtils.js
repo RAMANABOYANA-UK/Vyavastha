@@ -227,117 +227,235 @@ export const speakText = (text, options = {}) => {
   });
 };
 
-// ── Speech Recognition (STT) Factory ──────────────────────────────────────────
-export const createSpeechRecognition = ({
-  lang = 'en',
-  continuous = true,
-  interimResults = true,
-  onResult,
-  onError,
-  onStart,
-  onEnd,
-}) => {
-  if (!isSpeechRecognitionSupported()) return null;
+// ── Persistent Speech Recognition (STT) Session ────────────────────────────
+export class SpeechRecognitionSession {
+  constructor({
+    lang = 'en',
+    continuous = true,
+    interimResults = true,
+    onResult,
+    onError,
+    onStart,
+    onEnd,
+    onVolume,
+  }) {
+    this.lang = lang;
+    this.continuous = continuous;
+    this.interimResults = interimResults;
+    this.onResult = onResult;
+    this.onError = onError;
+    this.onStart = onStart;
+    this.onEnd = onEnd;
+    this.onVolume = onVolume;
 
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const recognition = new SpeechRecognition();
+    this.isActive = false;
+    this.hasEnded = false;
+    this.hasReceivedResult = false;
+    this.currentRec = null;
+    this.mediaStream = null;
+    this.audioCtx = null;
+    this.analyser = null;
+    this.animFrameId = null;
+    this.restartTimeout = null;
+    this.fallbackAttempted = false;
+  }
 
-  recognition.lang = getSpeechLanguage(lang);
-  recognition.continuous = continuous;
-  recognition.interimResults = interimResults;
-  recognition.maxAlternatives = 1;
+  async start() {
+    this.isActive = true;
+    this.hasEnded = false;
+    this.hasReceivedResult = false;
 
-  let hasEnded = false;
-  let hasReceivedResult = false;
-  let manualStop = false;
-  let restartCount = 0;
-  const MAX_RESTARTS = 3;
+    // 1. Acquire microphone audio stream to keep hardware warm & power VU meter
+    await this._startAudioStream();
 
-  recognition.onstart = () => {
-    hasEnded = false;
-    hasReceivedResult = false;
+    // 2. Play start audio chime
     playAudioChime('start');
-    if (onStart) onStart();
-  };
+    if (this.onStart) this.onStart();
 
-  recognition.onresult = (event) => {
-    hasReceivedResult = true;
-    let finalTranscript = '';
-    let interimTranscript = '';
+    // 3. Initiate speech recognition instance
+    this._startRecognition();
+  }
 
-    for (let i = event.resultIndex; i < event.results.length; ++i) {
-      const part = event.results[i][0].transcript;
-      if (event.results[i].isFinal) {
-        finalTranscript += part;
-      } else {
-        interimTranscript += part;
+  async _startAudioStream() {
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return;
+    try {
+      this.mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) {
+        this.audioCtx = new AudioContext();
+        if (this.audioCtx.state === 'suspended') {
+          await this.audioCtx.resume().catch(() => {});
+        }
+        const source = this.audioCtx.createMediaStreamSource(this.mediaStream);
+        this.analyser = this.audioCtx.createAnalyser();
+        this.analyser.fftSize = 64;
+        source.connect(this.analyser);
+
+        const dataArray = new Uint8Array(this.analyser.frequencyBinCount);
+        const checkVolume = () => {
+          if (!this.isActive || !this.analyser) return;
+          this.analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) {
+            sum += dataArray[i];
+          }
+          const avg = sum / dataArray.length;
+          // Scale from 0 to 100
+          const level = Math.min(100, Math.round((avg / 128) * 100));
+          if (this.onVolume) this.onVolume(level);
+          this.animFrameId = requestAnimationFrame(checkVolume);
+        };
+        this.animFrameId = requestAnimationFrame(checkVolume);
+      }
+    } catch (e) {
+      console.warn('[VoiceSTT] Direct audio stream capture skipped:', e);
+    }
+  }
+
+  _startRecognition() {
+    if (!this.isActive) return;
+    if (!isSpeechRecognitionSupported()) return;
+
+    try {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const rec = new SpeechRecognition();
+
+      rec.lang = getSpeechLanguage(this.lang);
+      rec.continuous = this.continuous;
+      rec.interimResults = this.interimResults;
+      rec.maxAlternatives = 1;
+
+      rec.onresult = (event) => {
+        this.hasReceivedResult = true;
+        let finalTranscript = '';
+        let interimTranscript = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          const part = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += part;
+          } else {
+            interimTranscript += part;
+          }
+        }
+
+        if (this.onResult) {
+          this.onResult({
+            final: finalTranscript.trim(),
+            interim: interimTranscript.trim(),
+            rawEvent: event,
+          });
+        }
+      };
+
+      rec.onerror = (event) => {
+        const errType = event.error;
+        console.warn('[VoiceSTT] Recognition event error:', errType);
+
+        if (errType === 'network' && !this.fallbackAttempted && this.lang !== 'en') {
+          this.fallbackAttempted = true;
+          this.lang = 'en';
+        }
+
+        // Do not immediately terminate on silence or network blip while session is active
+        if (this.onError && errType !== 'no-speech') {
+          this.onError(event);
+        }
+      };
+
+      rec.onend = () => {
+        this.currentRec = null;
+        // As long as the user hasn't clicked stop, keep listening seamlessly!
+        if (this.isActive) {
+          clearTimeout(this.restartTimeout);
+          this.restartTimeout = setTimeout(() => {
+            if (this.isActive) {
+              this._startRecognition();
+            }
+          }, 180);
+        } else {
+          this._teardown();
+        }
+      };
+
+      this.currentRec = rec;
+      rec.start();
+    } catch (err) {
+      console.warn('[VoiceSTT] Instance start error:', err);
+      if (this.isActive) {
+        clearTimeout(this.restartTimeout);
+        this.restartTimeout = setTimeout(() => {
+          if (this.isActive) {
+            this._startRecognition();
+          }
+        }, 400);
       }
     }
+  }
 
-    if (onResult) {
-      onResult({
-        final: finalTranscript.trim(),
-        interim: interimTranscript.trim(),
-        rawEvent: event,
-      });
-    }
-  };
+  stop() {
+    if (!this.isActive && this.hasEnded) return;
+    this.isActive = false;
+    clearTimeout(this.restartTimeout);
 
-  recognition.onerror = (event) => {
-    const errType = event.error;
-    console.warn('[VoiceSTT] SpeechRecognition error:', errType, event);
-
-    // If it's a transient no-speech or network blip and not manually stopped, do not immediately kill
-    if ((errType === 'no-speech' || errType === 'network') && !manualStop && restartCount < MAX_RESTARTS) {
-      restartCount++;
+    if (this.currentRec) {
       try {
-        recognition.stop();
+        this.currentRec.stop();
       } catch {}
-      return;
+      this.currentRec = null;
     }
+
+    this._teardown();
+  }
+
+  abort() {
+    this.stop();
+  }
+
+  _teardown() {
+    if (this.hasEnded) return;
+    this.hasEnded = true;
+    this.isActive = false;
+
+    clearTimeout(this.restartTimeout);
+
+    if (this.animFrameId) {
+      cancelAnimationFrame(this.animFrameId);
+      this.animFrameId = null;
+    }
+
+    if (this.mediaStream) {
+      try {
+        this.mediaStream.getTracks().forEach((track) => track.stop());
+      } catch {}
+      this.mediaStream = null;
+    }
+
+    if (this.audioCtx) {
+      try {
+        this.audioCtx.close().catch(() => {});
+      } catch {}
+      this.audioCtx = null;
+    }
+
+    if (this.onVolume) this.onVolume(0);
 
     playAudioChime('stop');
-    if (onError) onError(event);
-  };
-
-  recognition.onend = () => {
-    // If browser auto-stopped prematurely without speech and user hasn't explicitly stopped,
-    // automatically restart the listener session so user has ample time to speak!
-    if (!manualStop && !hasReceivedResult && restartCount < MAX_RESTARTS) {
-      restartCount++;
-      try {
-        recognition.start();
-        return;
-      } catch (e) {
-        console.warn('[VoiceSTT] Auto-restart failed:', e);
-      }
+    if (this.onEnd) {
+      this.onEnd({ hasReceivedResult: this.hasReceivedResult });
     }
+  }
+}
 
-    if (!hasEnded) {
-      hasEnded = true;
-      playAudioChime('stop');
-      if (onEnd) onEnd({ hasReceivedResult });
-    }
-  };
-
-  // Attach manual stop hook so recognition knows whether user asked to stop
-  const originalStop = recognition.stop.bind(recognition);
-  recognition.stop = () => {
-    manualStop = true;
-    try {
-      originalStop();
-    } catch {}
-  };
-
-  const originalAbort = recognition.abort.bind(recognition);
-  recognition.abort = () => {
-    manualStop = true;
-    try {
-      originalAbort();
-    } catch {}
-  };
-
-  return recognition;
+export const createSpeechRecognition = (options = {}) => {
+  return new SpeechRecognitionSession(options);
 };
 
 // ── Multilingual Voice Intent Parser ─────────────────────────────────────────
