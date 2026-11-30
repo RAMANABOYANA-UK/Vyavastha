@@ -19,7 +19,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     unique: true,
     sparse: true, // Allow null/undefined while maintaining uniqueness
-    match: [/^[6-9]\d{9}$/, 'Please provide a valid Indian phone number']
+    match: [/^\d{10}$/, 'Please provide a valid 10-digit phone number']
   },
   password: {
     type: String,

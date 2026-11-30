@@ -29,7 +29,7 @@ export const registerValidation = [
   body('phone')
     .optional()
     .trim()
-    .matches(/^[6-9]\d{9}$/).withMessage('Please provide a valid 10-digit Indian phone number'),
+    .matches(/^\d{10}$/).withMessage('Please provide a valid 10-digit phone number'),
   body('password')
     .notEmpty().withMessage('Password is required')
     .isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),

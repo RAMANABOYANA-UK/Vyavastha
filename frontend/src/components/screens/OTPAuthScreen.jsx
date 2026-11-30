@@ -24,6 +24,7 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
   const [timer, setTimer] = useState(0);
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [demoOTP, setDemoOTP] = useState('');
+  const [displayOTP, setDisplayOTP] = useState('');
   const [formData, setFormData] = useState({ name: '', password: '', confirmPassword: '', location: null });
   const [isLocating, setIsLocating] = useState(false);
 
@@ -59,15 +60,16 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
 
   const handleSendOTP = async () => {
     if (!identifier.trim()) {
-      toast.error(t('auth.phoneOrEmail'));
+      toast.error('Please enter your phone number or email.');
       return;
     }
     if (authType === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
-      toast.error(t('common.error'));
+      toast.error('Please enter a valid email address.');
       return;
     }
-    if (authType === 'phone' && !/^[6-9]\d{9}$/.test(identifier)) {
-      toast.error(t('common.error'));
+    // Accept any 10-digit number (not just 6-9 prefix) so test numbers also work
+    if (authType === 'phone' && !/^\d{10}$/.test(identifier)) {
+      toast.error('Please enter a valid 10-digit phone number.');
       return;
     }
 
@@ -77,22 +79,20 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
       const response = await api.post('/otp/send', { identifier, type: authType });
 
       if (response.success) {
-        // Validate intent vs actual account status
+        // Auto-switch mode based on account existence for seamless UX
         if (isLogin && !response.userExists) {
-          toast.error(t('common.error'), { duration: 4000 });
-          setIsLoading(false);
-          return;
-        }
-        if (!isLogin && response.userExists) {
-          toast.error(t('common.error'), { duration: 4000 });
-          setIsLoading(false);
-          return;
+          setIsLogin(false);
+          toast.info('New citizen account! Enter the OTP to continue registration.', { duration: 5000, icon: '👋' });
+        } else if (!isLogin && response.userExists) {
+          setIsLogin(true);
+          toast.info('Existing account found! Enter the OTP to log in.', { duration: 5000, icon: '🔐' });
         }
 
         if (response.devOtp) {
+          setDisplayOTP(response.devOtp);
           toast.success(`OTP: ${response.devOtp}`, { duration: 15000, icon: '🔐' });
         } else {
-          toast.success(t('common.success'));
+          toast.success('OTP sent successfully!');
         }
         setStep('otp');
         setTimer(60);
@@ -102,6 +102,7 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
       setIsDemoMode(true);
       const newOTP = generateOTP();
       setDemoOTP(newOTP);
+      setDisplayOTP(newOTP);
       await new Promise(r => setTimeout(r, 800));
       toast.success(`OTP (Demo): ${newOTP}`, { duration: 10000, icon: '🔐' });
       setStep('otp');
@@ -178,16 +179,25 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
         toast.success('OTP verified!');
         
         if (isLogin) {
-          // Direct login after OTP verification
-          const loginResponse = await api.post('/auth/otp-login', {
-            identifier,
-            type: authType,
-            role,
-          });
-          
-          if (loginResponse.success) {
-            localStorage.setItem('epraja_token', loginResponse.token);
-            onSuccess(loginResponse.data);
+          try {
+            // Direct login after OTP verification
+            const loginResponse = await api.post('/auth/otp-login', {
+              identifier,
+              type: authType,
+              role,
+            });
+            
+            if (loginResponse.success) {
+              localStorage.setItem('epraja_token', loginResponse.token);
+              onSuccess(loginResponse.data);
+              return;
+            }
+          } catch (loginErr) {
+            // If user record wasn't found in DB, fallback to details step to finish registration
+            setIsLogin(false);
+            setStep('details');
+            toast.info('Please enter your name to complete registration.', { icon: '📝' });
+            return;
           }
         } else {
           // Move to details step for registration
@@ -209,6 +219,7 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
     if (isDemoMode) {
       const newOTP = generateOTP();
       setDemoOTP(newOTP);
+      setDisplayOTP(newOTP);
       await new Promise(resolve => setTimeout(resolve, 800));
       toast.success(`New OTP (Demo): ${newOTP}`, { duration: 10000 });
       setTimer(60);
@@ -220,6 +231,7 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
     try {
       const response = await api.post('/otp/resend', { identifier, type: authType });
       if (response.devOtp) {
+        setDisplayOTP(response.devOtp);
         toast.success(`New OTP: ${response.devOtp}`, { duration: 15000, icon: '🔐' });
       } else {
         toast.success(t('common.success'));
@@ -505,6 +517,22 @@ export default function OTPAuthScreen({ role, onBack, onSuccess }) {
               <p className="text-gray-500 mt-1 text-sm">
                 {t('auth.otpSentTo')} {authType === 'phone' ? `+91 ${identifier}` : identifier}
               </p>
+              {displayOTP && (
+                <div className="mt-3 p-3 bg-teal-50 border border-teal-200 rounded-xl inline-block max-w-xs">
+                  <p className="text-xs font-semibold text-teal-700">Developer Demo OTP</p>
+                  <p className="text-2xl font-mono font-bold tracking-widest text-teal-800 my-1">{displayOTP}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const digits = displayOTP.split('').slice(0, OTP_LENGTH);
+                      setOtp(digits);
+                    }}
+                    className="text-xs text-teal-600 hover:text-teal-800 underline font-semibold"
+                  >
+                    Click to auto-fill OTP
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="flex justify-center gap-2">

@@ -112,10 +112,10 @@ export const createOfficial = asyncHandler(async (req, res) => {
     throw new Error('Name and department are required');
   }
 
-  // Sanitize phone: strip all non-digits, keep only if exactly 10 digits starting with 6-9
+  // Sanitize phone: strip all non-digits, keep only if exactly 10 digits
   if (phone) {
     const digits = String(phone).replace(/\D/g, '');
-    phone = /^[6-9]\d{9}$/.test(digits) ? digits : undefined;
+    phone = /^\d{10}$/.test(digits) ? digits : undefined;
   }
 
   // Check if email/phone already exists
