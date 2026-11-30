@@ -25,8 +25,11 @@ const LanguageSelectionScreen = ({ onComplete }) => {
   const [query, setQuery] = useState('');
   const [selectedLang, setSelectedLang] = useState(localStorage.getItem('userLanguage') || 'te');
 
+  // Strip trailing punctuation / spaces from voice transcript
+  const cleanVoiceText = (text) => text?.replace(/[.,!?।]+$/g, '').trim() || '';
+
   const filteredLanguages = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = cleanVoiceText(query).toLowerCase();
     if (!q) return LANGUAGE_OPTIONS;
     return LANGUAGE_OPTIONS.filter((lang) =>
       lang.name.toLowerCase().includes(q) ||
@@ -41,6 +44,24 @@ const LanguageSelectionScreen = ({ onComplete }) => {
     await i18n.changeLanguage(langCode);
   };
 
+  // When voice gives a transcript, try to auto-match a language first
+  const handleVoiceTranscript = (text) => {
+    const cleaned = cleanVoiceText(text).toLowerCase();
+    const match = LANGUAGE_OPTIONS.find(
+      (lang) =>
+        lang.name.toLowerCase().includes(cleaned) ||
+        lang.native.toLowerCase().includes(cleaned) ||
+        lang.code.toLowerCase() === cleaned
+    );
+    if (match) {
+      // Auto-select matching language and clear the search box
+      handleLanguageSelect(match.code);
+      setQuery('');
+    } else {
+      setQuery(cleaned);
+    }
+  };
+
   useEffect(() => {
     const onVoiceLang = (e) => {
       const code = e.detail;
@@ -53,7 +74,7 @@ const LanguageSelectionScreen = ({ onComplete }) => {
   }, []);
 
   const handleContinue = async () => {
-    const lang = selectedLang || 'en';
+    const lang = selectedLang || 'te';
     localStorage.setItem('userLanguage', lang);
     await i18n.changeLanguage(lang);
     onComplete();
@@ -71,6 +92,14 @@ const LanguageSelectionScreen = ({ onComplete }) => {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-3xl shadow-md">🌐</div>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">{t('common.language')}</h1>
           <p className="mt-2 text-sm text-slate-600 md:text-base">{t('common.appSubtitle')}</p>
+          {selectedLang && (() => {
+            const sel = LANGUAGE_OPTIONS.find(l => l.code === selectedLang);
+            return sel ? (
+              <p className="mt-3 text-sm font-medium text-blue-600">
+                ✓ Selected: <span className="font-bold">{sel.native}</span> ({sel.name})
+              </p>
+            ) : null;
+          })()}
         </motion.div>
 
         <motion.div
@@ -91,7 +120,7 @@ const LanguageSelectionScreen = ({ onComplete }) => {
             <div className="absolute right-3 top-1/2 -translate-y-1/2">
               <VoiceInputButton
                 fieldId="language-search"
-                onTranscript={(text) => setQuery(text)}
+                onTranscript={(text) => handleVoiceTranscript(text)}
                 size="sm"
                 title="Voice search language"
               />
@@ -133,7 +162,7 @@ const LanguageSelectionScreen = ({ onComplete }) => {
 
         {filteredLanguages.length === 0 && (
           <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-center text-sm text-slate-500">
-            {t('common.error')}
+            No language found for &quot;{query}&quot; — try typing or tap the mic again.
           </div>
         )}
 
